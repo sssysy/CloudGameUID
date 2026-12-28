@@ -2,297 +2,1376 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人云游戏每日任务配置</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>任务配置</title>
   <style>
+    /* ==========================================================================
+       CloudGameManager `ui` Branch — Neutral Monochrome + MD3 Expressive
+       Zero-build native CSS/JS port (dark default + light parity, zero borders)
+       ========================================================================== */
     :root {
       color-scheme: dark;
-      --bg: #0e131c;
-      --card: #161e2e;
-      --card-2: #1c273b;
-      --border: #2a3954;
-      --text: #e8effa;
-      --muted: #93a6c4;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-border: #60a5fa;
-      --success: #16a34a;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --cg-card-bg: #1c273b;
-      --cg-subtle-bg: #111827;
-      --cg-border: #334666;
-      --cg-fg: #e8effa;
-      --cg-muted-fg: #a6b7d4;
-      --cg-input-bg: #0d131d;
-      --cg-index-bg: rgba(59,130,246,.2);
-      --cg-index-border: rgba(96,165,250,.45);
-      --cg-index-fg: #bfdbfe;
+      --md-primary: #e2e2e2;
+      --md-on-primary: #1b1b1b;
+      --md-primary-container: #474747;
+      --md-on-primary-container: #e8e8e8;
+      --md-secondary-container: #33363c;
+      --md-on-secondary-container: #e2e2e2;
+
+      --md-surface: #131313;
+      --md-surface-lowest: #0e0e0e;
+      --md-surface-low: #1b1b1b;
+      --md-surface-container: #1f2024;
+      --md-surface-high: #282a2f;
+      --md-surface-highest: #34373e;
+      --md-surface-bright: #3c4048;
+
+      --md-on-surface: #e4e5e7;
+      --md-on-surface-variant: #a8abb2;
+      --md-on-surface-dim: #737780;
+      --md-outline: #757880;
+
+      /* Acrylic / Tinted glass surfaces matching Manager style.css */
+      --md-acrylic-card: rgba(31, 33, 38, 0.72);
+      --md-acrylic-card-hover: rgba(39, 42, 48, 0.86);
+      --md-acrylic-rail: rgba(24, 26, 30, 0.76);
+      --md-acrylic-popover: rgba(30, 32, 38, 0.94);
+      --md-acrylic-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.42);
+      --md-drag-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --md-control-bg: rgba(226, 228, 232, 0.07);
+      --md-control-hover: rgba(226, 228, 232, 0.115);
+      --md-control-focus: rgba(226, 228, 232, 0.10);
+      --md-selected-pill: rgba(66, 70, 78, 0.92);
+      --md-selected-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.36);
+      --md-well-bg: rgba(14, 15, 18, 0.48);
+
+      --md-ok-bg: #193529;
+      --md-ok-fg: #9ce2be;
+      --md-warn-bg: #3b2e14;
+      --md-warn-fg: #f5ce82;
+      --md-err-bg: #5c191c;
+      --md-err-fg: #ffdad6;
+
+      --md-bg-glow-a: rgba(104, 112, 122, 0.12);
+      --md-bg-glow-b: rgba(74, 82, 92, 0.10);
+
+      /* MD3 Expressive Motion Physics (Manager style.css linear() springs) */
+      --ease-fast-spatial: cubic-bezier(0.2, 0, 0, 1);
+      --ease-fast-spatial: linear(0, 0.356 8%, 0.752 19%, 0.968 31%, 1.028 43%, 1.014 58%, 1.001 78%, 1);
+      --dur-fast-spatial: 320ms;
+
+      --ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-expressive: linear(0, 0.215 6%, 0.562 13%, 0.875 21%, 1.058 30%, 1.095 38%, 1.062 48%, 1.014 58%, 0.992 68%, 0.999 80%, 1);
+      --dur-expressive: 520ms;
+
+      --ease-effects: cubic-bezier(0.31, 0.94, 0.34, 1);
+      --dur-effects: 160ms;
+
+      /* Shape scale */
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --font-sans: "MiSans VF", "MiSans", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+
+      /* Compatibility tokens (--cg-*) */
+      --cg-card-bg: var(--md-surface-high);
+      --cg-subtle-bg: var(--md-well-bg);
+      --cg-border: transparent;
+      --cg-fg: var(--md-on-surface);
+      --cg-muted-fg: var(--md-on-surface-variant);
+      --cg-input-bg: var(--md-control-bg);
+      --cg-index-bg: var(--md-primary-container);
+      --cg-index-border: transparent;
+      --cg-index-fg: var(--md-on-primary-container);
+      --cg-ref-accent: #2563eb;
     }
+
     html.light,
     html[data-theme="light"] {
       color-scheme: light;
-      --cg-card-bg: #ffffff;
-      --cg-subtle-bg: #f1f5f9;
-      --cg-border: #cbd5e1;
-      --cg-fg: #0f172a;
-      --cg-muted-fg: #475569;
-      --cg-input-bg: #ffffff;
-      --cg-index-bg: #dbeafe;
-      --cg-index-border: #93c5fd;
-      --cg-index-fg: #1d4ed8;
+      --md-primary: #26292e;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #e3e6ea;
+      --md-on-primary-container: #1f2328;
+      --md-secondary-container: #eaedf1;
+      --md-on-secondary-container: #26292e;
+
+      --md-surface: #f4f5f7;
+      --md-surface-lowest: #ffffff;
+      --md-surface-low: #f7f8fa;
+      --md-surface-container: #eff1f4;
+      --md-surface-high: #e7eaef;
+      --md-surface-highest: #dde1e7;
+      --md-surface-bright: #ffffff;
+
+      --md-on-surface: #1b1d21;
+      --md-on-surface-variant: #5f6570;
+      --md-on-surface-dim: #8b929d;
+      --md-outline: #79808b;
+
+      --md-acrylic-card: rgba(255, 255, 255, 0.78);
+      --md-acrylic-card-hover: rgba(255, 255, 255, 0.94);
+      --md-acrylic-rail: rgba(249, 250, 252, 0.78);
+      --md-acrylic-popover: rgba(255, 255, 255, 0.96);
+      --md-acrylic-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.10);
+      --md-drag-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05);
+      --md-control-bg: rgba(27, 29, 33, 0.05);
+      --md-control-hover: rgba(27, 29, 33, 0.088);
+      --md-control-focus: rgba(27, 29, 33, 0.072);
+      --md-selected-pill: rgba(255, 255, 255, 0.94);
+      --md-selected-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.12);
+      --md-well-bg: rgba(27, 29, 33, 0.04);
+
+      --md-ok-bg: #dcfce7;
+      --md-ok-fg: #14532d;
+      --md-warn-bg: #fef3c7;
+      --md-warn-fg: #78350f;
+      --md-err-bg: #fee2e2;
+      --md-err-fg: #7f1d1d;
+
+      --md-bg-glow-a: rgba(104, 112, 122, 0.10);
+      --md-bg-glow-b: rgba(148, 158, 170, 0.10);
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+    html, body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 240ms var(--ease-effects), color 240ms var(--ease-effects);
+    }
+
+    body {
+      position: relative;
       display: flex;
       justify-content: center;
-      padding: 16px 12px 104px;
+      padding: 0 18px 124px;
+      overflow-x: hidden;
     }
-    .wrap { width: 100%; max-width: 760px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+
+    .bg-wash {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 0%, var(--md-bg-glow-a) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 100%, var(--md-bg-glow-b) 0%, transparent 65%),
+        var(--md-surface);
     }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    h1 { font-size: 18px; margin: 0 0 4px; }
-    h2 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .sub { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      padding-top: 20px;
+    }
+
+    /* ==========================================================================
+       Floating Top Bar (Manager Acrylic Rail Style)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 820;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 10px 9px 18px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-full);
+      background: var(--md-acrylic-rail);
+      backdrop-filter: blur(22px) saturate(1.3);
+      -webkit-backdrop-filter: blur(22px) saturate(1.3);
+      box-shadow: var(--md-acrylic-shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--md-on-surface);
+      white-space: nowrap;
+    }
+
+    .qq-tag {
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .badge {
-      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; background: rgba(59,130,246,.15); color: #93c5fd;
-      border: 1px solid rgba(59,130,246,.35);
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface-variant);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .badge.ok { background: rgba(34,197,94,.15); color: #86efac; border-color: rgba(34,197,94,.35); }
-    .badge.warn { background: rgba(245,158,11,.15); color: #fcd34d; border-color: rgba(245,158,11,.35); }
-    .badge.err { background: rgba(239,68,68,.15); color: #fca5a5; border-color: rgba(239,68,68,.35); }
+    .badge.ok { background: var(--md-ok-bg); color: var(--md-ok-fg); }
+    .badge.warn { background: var(--md-warn-bg); color: var(--md-warn-fg); }
+    .badge.err { background: var(--md-err-bg); color: var(--md-err-fg); }
+
+    /* MdButton-style Icon Button */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      cursor: pointer;
+      transition:
+        border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial),
+        background-color var(--dur-effects) var(--ease-effects),
+        color var(--dur-effects) var(--ease-effects);
+    }
+    .icon-btn:hover { background: var(--md-control-hover); color: var(--md-on-surface); }
+    .icon-btn:active { border-radius: 11px; transform: scale(0.93); }
+    .icon-btn svg {
+      width: 17px; height: 17px; fill: none; stroke: currentColor;
+      stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    html[data-theme="light"] .icon-sun { display: block; }
+    html[data-theme="light"] .icon-moon { display: none; }
+
+    /* Status banner (hidden during quiet/idle load) */
     .banner {
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
-      background: var(--card-2); border: 1px solid var(--border); margin-top: 10px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: var(--md-acrylic-card);
+      color: var(--md-on-surface-variant);
+      font-size: 13px;
+      line-height: 1.5;
     }
-    .banner.ok { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.12); color: #bbf7d0; }
-    .banner.warn { border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.1); color: #fde68a; }
-    .banner.err { border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.12); color: #fecaca; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label.field-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    select, input[type="text"], input[type="password"], input[type="number"], textarea {
-      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: #0d131d; color: var(--text); font-size: 14px; outline: none;
+    .banner.is-quiet { display: none; }
+    .banner.ok { background: var(--md-ok-bg); color: var(--md-ok-fg); }
+    .banner.warn { background: var(--md-warn-bg); color: var(--md-warn-fg); }
+    .banner.err { background: var(--md-err-bg); color: var(--md-err-fg); }
+
+    /* ==========================================================================
+       Context Panel (Game / Account / Extra / Auto-Daily)
+       ========================================================================== */
+    .ctx-panel {
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      border-radius: var(--radius-xl);
+      background: var(--md-acrylic-card);
+      backdrop-filter: blur(20px) saturate(1.25);
+      -webkit-backdrop-filter: blur(20px) saturate(1.25);
+      box-shadow: var(--md-acrylic-shadow);
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--primary); }
-    textarea { min-height: 76px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-    .switch-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 12px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border);
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
     }
-    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
-    button {
-      padding: 9px 16px; border-radius: 9px; border: 1px solid var(--primary-border);
-      background-color: var(--primary); color: #ffffff; font-size: 13px; font-weight: 600;
-      cursor: pointer; opacity: 1;
-      box-shadow: 0 2px 10px rgba(37,99,235,.4);
-      transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+
+    label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 6px;
+      padding-left: 2px;
     }
-    button:hover:not(:disabled) { background-color: var(--primary-hover); color: #ffffff; box-shadow: 0 4px 12px rgba(29,78,216,.5); }
-    button.is-dirty {
-      background-color: #16a34a; border-color: #4ade80; color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(22,163,74,.28), 0 3px 10px rgba(22,163,74,.45);
+
+    .auto-daily-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 0 2px;
+      flex-wrap: wrap;
     }
-    button.is-dirty:hover:not(:disabled) { background-color: #15803d; color: #ffffff; }
-    button.secondary { background-color: var(--card-2); border-color: #3b4f73; color: #e8effa; box-shadow: none; }
-    button.secondary:hover:not(:disabled) { background-color: #24334d; border-color: var(--primary-border); color: #ffffff; }
-    button.danger { background-color: rgba(239,68,68,.2); border-color: rgba(248,113,113,.6); color: #fecaca; box-shadow: none; }
-    button.danger:hover:not(:disabled) { background-color: rgba(239,68,68,.3); border-color: #ef4444; color: #ffffff; }
-    button:disabled,
-    button.is-dirty:disabled,
-    button.secondary:disabled,
-    button.danger:disabled {
-      background-color: #1e293b; border-color: #334155; color: #94a3b8;
-      box-shadow: none; opacity: 1; cursor: not-allowed;
+    .auto-daily-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
     }
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item {
-      border: 1px solid var(--border); border-radius: 10px; background: var(--card-2);
+    .auto-daily-meta b { color: var(--md-on-surface); font-weight: 600; }
+    .dot-sep {
+      width: 3px; height: 3px; border-radius: var(--radius-full);
+      background: var(--md-on-surface-dim);
+    }
+    .auto-daily-cmd { font-size: 12px; color: var(--md-on-surface-dim); }
+
+    /* ==========================================================================
+       MdSelect — Custom Spring Popover Dropdown (Manager MdSelect.vue port)
+       ========================================================================== */
+    select.md-select-native {
+      position: absolute !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      pointer-events: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .md-select-wrap { position: relative; width: 100%; }
+
+    .md-select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-md);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-effects) var(--ease-effects),
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial),
+        box-shadow var(--dur-effects) var(--ease-effects);
+    }
+    .md-select-trigger:hover:not(:disabled) { background: var(--md-control-hover); }
+    .md-select-trigger.is-open {
+      background: var(--md-control-hover);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 26%, transparent);
+    }
+    .md-select-trigger:disabled { opacity: 0.42; cursor: not-allowed; }
+    .md-select-trigger-label {
+      flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .md-select-arrow {
+      width: 16px; height: 16px; flex-shrink: 0; color: var(--md-on-surface-variant);
+      transition: transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+    }
+    .md-select-trigger.is-open .md-select-arrow { transform: rotate(180deg); }
+
+    .md-select-menu {
+      position: fixed;
+      z-index: 1200;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--md-acrylic-popover);
+      backdrop-filter: blur(28px) saturate(1.4);
+      -webkit-backdrop-filter: blur(28px) saturate(1.4);
+      box-shadow: 0 18px 42px -8px rgba(0, 0, 0, 0.45);
+      animation: menuPop 240ms var(--ease-fast-spatial);
+      transform-origin: top center;
+    }
+    html[data-theme="light"] .md-select-menu {
+      box-shadow: 0 16px 38px -8px rgba(15, 23, 42, 0.16);
+    }
+    .md-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 12px;
+      border: none;
+      outline: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-effects);
+    }
+    .md-select-option:hover { background: var(--md-control-hover); }
+    .md-select-option.is-selected {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-weight: 600;
+    }
+    .md-select-option svg {
+      width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2.3;
+    }
+
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Native fallback inputs */
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-md);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.35;
+      transition: background-color var(--dur-effects) var(--ease-effects), box-shadow var(--dur-effects) var(--ease-effects);
+    }
+    input[type="text"]:hover:not(:disabled),
+    input[type="password"]:hover:not(:disabled),
+    input[type="number"]:hover:not(:disabled),
+    textarea:hover:not(:disabled) { background: var(--md-control-hover); }
+    input:focus, textarea:focus {
+      background: var(--md-control-focus);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 28%, transparent);
+    }
+    input:disabled, textarea:disabled { opacity: 0.42; cursor: not-allowed; }
+    textarea {
+      min-height: 82px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      resize: vertical;
+    }
+    .input-invalid { box-shadow: 0 0 0 2px #ef4444 !important; }
+
+    /* ==========================================================================
+       MdSegmentedGroup Sliding Tab Bar (Replaces "每日任务" Heading)
+       ========================================================================== */
+    .tab-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .md-seg-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: var(--radius-full);
+      background: var(--md-control-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .md-seg-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      z-index: 0;
+      border-radius: var(--radius-full);
+      background: var(--md-selected-pill);
+      box-shadow: var(--md-selected-shadow);
+      pointer-events: none;
+      will-change: transform, width;
+      transition:
+        transform var(--dur-expressive) var(--ease-expressive),
+        width var(--dur-expressive) var(--ease-expressive);
+    }
+    .md-seg-indicator.is-instant { transition: none !important; }
+
+    .md-seg-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 18px;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        color var(--dur-effects) var(--ease-effects),
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+    }
+    .md-seg-btn:active { transform: scale(0.96); }
+    .md-seg-btn.is-selected { color: var(--md-on-surface); font-weight: 600; }
+
+    .md-seg-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: var(--radius-full);
+      background: color-mix(in srgb, currentColor 11%, transparent);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    #refreshSchemaBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-full);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface-variant);
+      font-size: 0;
+      cursor: pointer;
+      transition:
+        border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial),
+        background-color var(--dur-effects) var(--ease-effects),
+        color var(--dur-effects) var(--ease-effects);
+    }
+    #refreshSchemaBtn:hover { background: var(--md-control-hover); color: var(--md-on-surface); }
+    #refreshSchemaBtn:active { border-radius: 11px; transform: scale(0.93); }
+    #refreshSchemaBtn::before {
+      content: "";
+      width: 16px; height: 16px;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 15-6.7L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-15 6.7L3 16'/%3E%3Cpath d='M3 21v-5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 15-6.7L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-15 6.7L3 16'/%3E%3Cpath d='M3 21v-5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /* ==========================================================================
+       MdButton (Manager MdButton.vue port with shape morphing)
+       ========================================================================== */
+    .md-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-full);
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        border-radius var(--dur-fast-spatial) var(--ease-fast-spatial),
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial),
+        background-color var(--dur-effects) var(--ease-effects),
+        color var(--dur-effects) var(--ease-effects),
+        opacity var(--dur-effects) var(--ease-effects);
+    }
+    .md-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    html[data-theme="light"] .md-btn:hover:not(:disabled) { filter: brightness(0.96); }
+    .md-btn:active:not(:disabled) { border-radius: 11px; transform: scale(0.96); }
+    .md-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .md-btn--filled {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-weight: 600;
+    }
+    .md-btn--ghost {
+      background: transparent;
+      color: var(--md-on-surface-variant);
+    }
+    .md-btn--ghost:hover:not(:disabled) {
+      background: var(--md-control-hover);
+      color: var(--md-on-surface);
+      filter: none;
+    }
+    .md-btn--danger-ghost {
+      background: transparent;
+      color: var(--md-on-surface-variant);
+    }
+    .md-btn--danger-ghost:hover:not(:disabled) {
+      background: var(--md-err-bg);
+      color: var(--md-err-fg);
+      filter: none;
+    }
+
+    /* ==========================================================================
+       MdSwitch (Manager MdSwitch.vue port with inner checkmark icon morph)
+       ========================================================================== */
+    input[type="checkbox"].md-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 30px;
+      margin: 0;
+      border: 1.5px solid color-mix(in srgb, var(--md-outline) 55%, transparent);
+      outline: none;
+      border-radius: var(--radius-full);
+      background-color: var(--md-control-bg);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition:
+        background-color 220ms var(--ease-effects),
+        border-color 220ms var(--ease-effects),
+        opacity 160ms var(--ease-effects);
+    }
+    input[type="checkbox"].md-switch::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-full);
+      background-color: var(--md-outline);
+      transform: translate(0, -50%);
+      transition:
+        transform var(--dur-fast-spatial) var(--ease-fast-spatial),
+        width var(--dur-fast-spatial) var(--ease-fast-spatial),
+        height var(--dur-fast-spatial) var(--ease-fast-spatial),
+        background-color var(--dur-effects) var(--ease-effects);
+    }
+    input[type="checkbox"].md-switch:checked {
+      background-color: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+    input[type="checkbox"].md-switch:checked::before {
+      width: 22px;
+      height: 22px;
+      background-color: var(--md-on-primary);
+      transform: translate(18px, -50%);
+    }
+    input[type="checkbox"].md-switch:checked::after {
+      content: "";
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      width: 6px;
+      height: 10px;
+      border: solid var(--md-primary);
+      border-width: 0 2.1px 2.1px 0;
+      transform: translateY(-60%) rotate(45deg);
+      pointer-events: none;
+    }
+    input[type="checkbox"].md-switch:active:not(:disabled)::before { width: 20px; height: 20px; }
+    input[type="checkbox"].md-switch:checked:active:not(:disabled)::before { width: 24px; height: 24px; transform: translate(16px, -50%); }
+    input[type="checkbox"].md-switch:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="checkbox"].md-switch:checked:disabled { opacity: 0.65; }
+
+    /* Compact variant for nested config items */
+    input[type="checkbox"].md-switch--sm {
+      width: 42px;
+      height: 24px;
+    }
+    input[type="checkbox"].md-switch--sm::before { left: 4px; width: 12px; height: 12px; }
+    input[type="checkbox"].md-switch--sm:checked::before { width: 18px; height: 18px; transform: translate(16px, -50%); }
+    input[type="checkbox"].md-switch--sm:checked::after { right: 8px; width: 4.5px; height: 8px; border-width: 0 1.8px 1.8px 0; }
+    input[type="checkbox"].md-switch--sm:checked:active:not(:disabled)::before { width: 19px; height: 19px; transform: translate(15px, -50%); }
+
+    input[type="checkbox"].md-check {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      border: none;
+      border-radius: 5px;
+      background: var(--md-surface-bright);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    input[type="checkbox"].md-check:checked { background: var(--md-primary); }
+    input[type="checkbox"].md-check:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 3.5px;
+      height: 7.5px;
+      border: solid var(--md-on-primary);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* ==========================================================================
+       Expressive Grouped Block Stacks & Press-and-Drag Reordering
+       Outer corners: 20px | Inner corners: 6px | Gap: 2px
+       ========================================================================== */
+    .tab-pane { animation: paneIn 240ms var(--ease-fast-spatial); }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .group-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--md-on-surface-dim);
+      padding: 0 8px;
+      margin: 18px 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .block-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .drag-block {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--md-acrylic-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-xs);
+      user-select: none;
+      transition:
+        background-color var(--dur-effects) var(--ease-effects),
+        box-shadow var(--dur-effects) var(--ease-effects),
+        border-radius 180ms var(--ease-effects);
+    }
+    .drag-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px 13px 12px;
+    }
+    .drag-nested-wrap {
+      padding: 0 14px 14px 44px;
+    }
+    .drag-nested-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .drag-nested-stack .sub-block {
+      padding: 9px 12px 9px 8px;
+      background: var(--md-well-bg);
+    }
+    .drag-nested-stack .sub-block.is-muted {
+      opacity: 0.62;
+    }
+    .drag-nested-stack .sub-block.is-muted .sub-block-name {
+      color: var(--md-on-surface-variant);
+    }
+    .drag-block.is-nested-dim .drag-nested-wrap {
+      opacity: 0.55;
+    }
+    .nested-chevron-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--md-on-surface-dim);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-effects), color 140ms var(--ease-effects), transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+    }
+    .nested-chevron-btn:hover { background: var(--md-control-hover); color: var(--md-on-surface); }
+    .nested-chevron-btn svg {
+      width: 15px; height: 15px;
+      transition: transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+    }
+    .nested-chevron-btn.is-open svg { transform: rotate(180deg); }
+    .drag-block:first-child { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+    .drag-block:last-child { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
+    .drag-block:only-child { border-radius: var(--radius-lg); }
+
+    .drag-block:hover { background: var(--md-acrylic-card-hover); }
+
+    .drag-block.is-muted {
+      background: var(--md-control-bg);
+      backdrop-filter: none;
+    }
+    .drag-block.is-muted:hover { background: var(--md-control-hover); }
+    .drag-block.is-muted .block-title { color: var(--md-on-surface-variant); font-weight: 500; }
+
+    /* Active dragging state — physical lifted matte block */
+    .block-stack.is-drag-sorting .drag-block:not(.is-dragging) {
+      transition: transform 280ms var(--ease-fast-spatial), background-color 140ms var(--ease-effects);
+    }
+    .block-stack.is-drag-sorting .drag-block.is-dragging {
+      z-index: 80;
+      background: var(--md-surface-bright);
+      box-shadow: var(--md-drag-shadow);
+      border-radius: 16px !important;
+      cursor: grabbing;
+      transition: box-shadow 140ms var(--ease-effects), background-color 140ms var(--ease-effects);
+    }
+
+    .block-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 32px;
+      border-radius: 10px;
+      color: var(--md-on-surface-dim);
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      transition: color 140ms var(--ease-effects), background-color 140ms var(--ease-effects);
+    }
+    .drag-handle:hover {
+      color: var(--md-on-surface);
+      background: var(--md-control-bg);
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .drag-handle svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .block-order {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--radius-full);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .block-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--md-on-surface);
+      line-height: 1.3;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .task-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px;
+
+    .block-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .task-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .task-title { font-size: 14px; font-weight: 600; }
-    .task-id { font-size: 11px; color: var(--muted); }
-    .task-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .task-actions button { padding: 4px 8px; font-size: 12px; }
-    .task-body {
-      padding: 12px; border-top: 1px solid var(--border); background: #111827;
-      display: flex; flex-direction: column; gap: 10px;
+
+    /* Quick-jump pill on enabled tasks inside Task List */
+    .block-cfg-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--md-on-surface-dim);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-effects), color 140ms var(--ease-effects), transform var(--dur-fast-spatial) var(--ease-fast-spatial);
     }
-    .opt-row {
-      display: flex; flex-direction: column; gap: 6px; padding: 8px 10px;
-      border-radius: 8px; background: rgba(255,255,255,.02); border: 1px solid rgba(42,57,84,.6);
+    .block-cfg-dot:hover { background: var(--md-control-hover); color: var(--md-on-surface); }
+    .block-cfg-dot:active { transform: scale(0.92); }
+    .block-cfg-dot svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ==========================================================================
+       Task Config Tab — Clean Grouped Parameter Cards (No switches/drag noise)
+       ========================================================================== */
+    .cfg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .opt-row.inline { flex-direction: row; align-items: center; justify-content: space-between; }
-    .opt-meta { font-size: 12px; color: var(--muted); }
-    .multi-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cfg-card {
+      border-radius: var(--radius-lg);
+      background: var(--md-acrylic-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--md-acrylic-shadow);
+      overflow: hidden;
+      transition: background-color 160ms var(--ease-effects);
+    }
+    .cfg-card.is-open { background: var(--md-acrylic-card-hover); }
+
+    .cfg-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+    }
+    .cfg-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .cfg-card-title { font-size: 14.5px; font-weight: 600; color: var(--md-on-surface); }
+    .cfg-state-dot {
+      width: 6px; height: 6px; border-radius: var(--radius-full);
+      background: var(--md-ok-fg); flex-shrink: 0;
+    }
+    .cfg-state-dot.is-off { background: var(--md-on-surface-dim); opacity: 0.45; }
+    .cfg-chevron {
+      width: 16px; height: 16px; color: var(--md-on-surface-variant); flex-shrink: 0;
+      transition: transform var(--dur-fast-spatial) var(--ease-fast-spatial);
+    }
+    .cfg-card.is-open .cfg-chevron { transform: rotate(180deg); }
+
+    .cfg-card-body {
+      padding: 2px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: paneIn 200ms var(--ease-fast-spatial);
+    }
+
+    .opt-row { display: flex; flex-direction: column; gap: 8px; }
+    .opt-row.inline {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 2px 0;
+    }
+    .opt-title { font-size: 13.5px; color: var(--md-on-surface); }
+
+    /* Multi-selection pills */
+    .multi-checks { display: flex; flex-wrap: wrap; gap: 7px; }
     .multi-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
-      border-radius: 8px; background: var(--card-2); border: 1px solid var(--border); font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      background: var(--md-control-bg);
+      color: var(--md-on-surface-variant);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 140ms var(--ease-effects), color 140ms var(--ease-effects);
     }
+    .multi-chip:has(input:checked) {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-weight: 500;
+    }
+
+    /* Routine & Queue draggable sub-blocks (ZERO arrow buttons) */
+    .routine-list,
+    .dup-queue-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sub-block {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px 9px 8px;
+      border-radius: var(--radius-xs);
+      background: var(--md-well-bg);
+      user-select: none;
+      transition: background-color 140ms var(--ease-effects), box-shadow 140ms var(--ease-effects);
+    }
+    .sub-block:first-child { border-top-left-radius: var(--radius-md); border-top-right-radius: var(--radius-md); }
+    .sub-block:last-child { border-bottom-left-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
+    .sub-block:only-child { border-radius: var(--radius-md); }
+    .sub-block:hover { background: var(--md-control-bg); }
+
+    .is-drag-sorting .sub-block:not(.is-dragging) {
+      transition: transform 280ms var(--ease-fast-spatial);
+    }
+    .is-drag-sorting .sub-block.is-dragging {
+      z-index: 80;
+      background: var(--md-surface-bright);
+      box-shadow: var(--md-drag-shadow);
+      border-radius: 12px !important;
+      cursor: grabbing;
+    }
+
+    .sub-block-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sub-block-name {
+      font-size: 13px;
+      color: var(--md-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .routine-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--md-on-primary-container);
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--md-primary-container);
+      flex-shrink: 0;
+    }
+    .sub-block-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .sub-block-actions .md-btn { height: 28px; padding: 0 10px; font-size: 11.5px; }
+    .sub-block-actions .btn-rm { width: 28px; padding: 0; font-size: 14px; }
+
     .dup-queue-editor { display: flex; flex-direction: column; gap: 8px; }
-    .dup-queue-list { display: flex; flex-direction: column; gap: 6px; }
-    .dup-queue-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 10px; border-radius: 8px;
-      background: var(--cg-card-bg); border: 1px solid var(--cg-border); color: var(--cg-fg);
-    }
-    .dup-queue-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .dup-queue-index {
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      min-width: 26px; padding: 2px 6px; border-radius: 6px; font-size: 12px; font-weight: 700;
-      background: var(--cg-index-bg); border: 1px solid var(--cg-index-border); color: var(--cg-index-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-full);
+      background: var(--cg-index-bg);
+      color: var(--cg-index-fg);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
-    .dup-queue-label { font-size: 13px; font-weight: 500; color: var(--cg-fg); word-break: break-word; }
-    .dup-queue-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .dup-queue-actions button { padding: 3px 8px; font-size: 12px; }
     .dup-queue-empty {
-      padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5;
-      background: var(--cg-subtle-bg); border: 1px dashed var(--cg-border); color: var(--cg-muted-fg);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: var(--cg-muted-fg);
+      background: var(--md-well-bg);
+      text-align: center;
     }
     .dup-queue-add-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dup-queue-add-row select {
-      flex: 1 1 200px; min-width: 0;
-      background: var(--cg-input-bg); border-color: var(--cg-border); color: var(--cg-fg);
+    .dup-queue-add-row .md-select-wrap { flex: 1 1 200px; min-width: 0; }
+    .dup-queue-add-row .md-btn { flex: 0 0 auto; height: 42px; padding: 0 18px; }
+
+    .cfg-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 2px;
     }
-    .dup-queue-add-row button { flex: 0 0 auto; white-space: nowrap; padding: 9px 14px; font-size: 13px; }
-    .routine-list { display: flex; flex-direction: column; gap: 6px; }
-    .routine-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 10px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--border);
+    .cfg-card-footer .md-btn { height: 30px; padding: 0 12px; font-size: 12px; }
+
+    .empty-state {
+      padding: 40px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--md-on-surface-dim);
+      border-radius: var(--radius-lg);
+      background: var(--md-control-bg);
     }
-    .routine-left { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; flex: 1; }
-    .routine-name { font-size: 13px; color: var(--text); }
-    .routine-tag {
-      font-size: 11px; color: var(--muted); padding: 1px 6px; border-radius: 999px;
-      background: rgba(148,163,184,.12); border: 1px solid rgba(148,163,184,.25);
+
+    /* Dialog cards */
+    .dialog-card {
+      max-width: 380px;
+      margin: 64px auto;
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--md-acrylic-popover);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      box-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.42);
     }
-    .routine-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .routine-actions button { padding: 3px 7px; font-size: 11px; }
+    .dialog-card h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--md-on-surface); }
+    .dialog-sub { margin: 0 0 18px; font-size: 13px; color: var(--md-on-surface-variant); }
+    .pin-row { display: flex; gap: 10px; align-items: center; }
+    #pinInput {
+      height: 48px; font-size: 20px; font-weight: 600;
+      letter-spacing: 0.35em; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    #pinInput::placeholder { letter-spacing: 0; font-size: 13.5px; font-weight: 400; color: var(--md-on-surface-dim); }
+    #pinVerifyBtn { height: 48px; padding: 0 22px; flex-shrink: 0; }
+    .pin-foot { margin-top: 14px; font-size: 11.5px; color: var(--md-on-surface-dim); text-align: center; }
+
+    /* Floating bottom capsule dock */
     .sticky-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
-      display: flex; justify-content: center;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: rgba(14,19,28,.94); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      position: fixed;
+      left: 0; right: 0;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 900;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .sticky-bar::before {
+      content: "";
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 82px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--md-surface) 92%, transparent) 0%,
+        color-mix(in srgb, var(--md-surface) 40%, transparent) 55%,
+        transparent 100%
+      );
     }
     .sticky-bar-inner {
-      width: 100%; max-width: 760px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-full);
+      background: var(--md-acrylic-popover);
+      backdrop-filter: blur(26px) saturate(1.4);
+      -webkit-backdrop-filter: blur(26px) saturate(1.4);
+      box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.42);
     }
-    .sticky-bar button { flex: 1 1 150px; padding: 11px 14px; font-size: 14px; }
-    .task-body-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 4px; }
+    html[data-theme="light"] .sticky-bar-inner {
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
+    }
+    .dirty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px 0 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-on-surface);
+      white-space: nowrap;
+    }
+    .dirty-pill::before {
+      content: ""; width: 6px; height: 6px; border-radius: var(--radius-full);
+      background: var(--md-warn-fg);
+    }
+    #resetAllBtn { height: 40px; padding: 0 16px; }
+    #saveBtn { height: 40px; min-width: 112px; padding: 0 26px; font-size: 13.5px; }
+
+    /* Floating toast */
     .floating-toast {
-      position: fixed; top: 14px; right: 14px; z-index: 1000;
-      max-width: min(420px, calc(100vw - 28px));
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      background: var(--card); border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0,0,0,.4);
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1300;
+      max-width: min(400px, calc(100vw - 32px));
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      background: var(--md-acrylic-popover);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.42);
+      color: var(--md-on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      animation: toastPop 240ms var(--ease-expressive);
     }
-    .floating-toast.ok { border-color: rgba(34,197,94,.55); color: #86efac; }
-    .floating-toast.warn { border-color: rgba(245,158,11,.55); color: #fde68a; }
-    .floating-toast.err { border-color: rgba(239,68,68,.55); color: #fca5a5; }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .input-invalid { border-color: var(--danger) !important; }
+    .floating-toast.ok { background: var(--md-ok-bg); color: var(--md-ok-fg); }
+    .floating-toast.warn { background: var(--md-warn-bg); color: var(--md-warn-fg); }
+    .floating-toast.err { background: var(--md-err-bg); color: var(--md-err-fg); }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, -8px) scale(0.94); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
     .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      body { padding: 0 12px 116px; }
+      .wrap { padding-top: 12px; }
+      .topbar { padding: 8px 8px 8px 16px; top: 10px; margin-bottom: 16px; }
+      .ctx-panel { padding: 15px; border-radius: 20px; margin-bottom: 20px; }
+      .md-seg-btn { padding: 0 14px; }
+      .sticky-bar-inner { width: 100%; justify-content: space-between; }
+      #saveBtn { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-wash" aria-hidden="true"></div>
   <div id="floatingToast" class="floating-toast hidden"></div>
+
   <div class="wrap">
-    <div class="card">
-      <div class="header">
-        <div>
-          <h1>⚙️ 个人每日任务配置</h1>
-          <div class="sub">专属 QQ：<b>__MASKED_QQ__</b> · 仅影响你本人账号的执行任务与参数，不影响其他用户</div>
-        </div>
-        <span id="countdownBadge" class="badge">加载中...</span>
+    <header class="topbar">
+      <div class="brand">
+        <h1>任务配置</h1>
+        <span class="qq-tag">__MASKED_QQ__</span>
       </div>
-      <div id="statusBanner" class="banner">正在加载你的绑定账号与游戏任务列表...</div>
+      <div class="top-tools">
+        <span id="countdownBadge" class="badge">--:--</span>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="切换深浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner is-quiet"></div>
+
+    <div id="claimConflictCard" class="dialog-card hidden">
+      <h2>链接已锁定</h2>
+      <div class="dialog-sub" style="margin-bottom:0;">已在其他浏览器会话打开，请返回 QQ 重新获取。</div>
     </div>
 
-    <div id="claimConflictCard" class="card hidden">
-      <div class="banner err">
-        🚫 本任务配置链接已被通过安全密码校验的浏览器会话锁定，禁止多端同时打开。如非本人操作，请返回 QQ 重新发送配置指令（旧链接将自动作废）。
+    <div id="pinGateCard" class="dialog-card hidden">
+      <h2 id="pinGateTitle">安全密码</h2>
+      <div id="pinGateDesc" class="dialog-sub">输入 4 位数字密码</div>
+      <div class="pin-row">
+        <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 位数字" autocomplete="off" />
+        <button id="pinVerifyBtn" class="md-btn md-btn--filled" type="button">确认</button>
       </div>
+      <div class="pin-foot">忘记密码发送「cg重置密码」</div>
     </div>
 
-    <div id="pinGateCard" class="card hidden">
-      <h1 id="pinGateTitle" style="font-size:16px;">🔑 4 位数字安全密码</h1>
-      <div id="pinGateDesc" class="sub" style="margin-bottom:10px;">请输入 4 位数字密码解锁个人任务配置：</div>
-      <div class="grid-2" style="grid-template-columns:1fr auto;">
-        <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="请输入 4 位数字密码" autocomplete="off" />
-        <button id="pinVerifyBtn" type="button">确认</button>
-      </div>
-      <div class="sub" style="margin-top:8px;font-size:12px;">忘记密码？在 QQ 发送「cg重置密码」即可无需验证重置，然后重新获取链接设置新密码。</div>
-    </div>
-
-    <div id="emptyCard" class="card hidden">
-      <div class="banner warn">你尚未绑定任何云游戏账号，请先在 QQ 中发送登录指令完成账号绑定。</div>
+    <div id="emptyCard" class="dialog-card hidden">
+      <h2>未绑定账号</h2>
+      <div class="dialog-sub" style="margin-bottom:0;">请先在 QQ 发送登录指令。</div>
     </div>
 
     <div id="editorWrap" class="hidden">
-      <div class="card">
-        <h2>
-          <span>选择游戏与账号</span>
-          <span class="header-actions">
-            <span id="dirtyBadge" class="badge warn hidden">有未保存修改</span>
-            <button id="saveBtnTop" type="button">💾 保存配置</button>
-          </span>
-        </h2>
+      <section class="ctx-panel">
         <div class="grid-2">
           <div>
             <label class="field-label" for="gameSelect">游戏</label>
             <select id="gameSelect"></select>
           </div>
           <div>
-            <label class="field-label" for="accountSelect">绑定账号</label>
+            <label class="field-label" for="accountSelect">账号</label>
             <select id="accountSelect"></select>
           </div>
         </div>
-        <div class="switch-row" style="margin-top:12px;">
-          <div>
-            <div style="font-size:14px;font-weight:600;">⏰ 自动每日执行状态</div>
-            <div id="autoDailyCmdHint" class="sub">自动每日状态：未开启（请通过 QQ 命令「&lt;游戏触发词&gt;开启自动每日 / &lt;游戏触发词&gt;关闭自动每日」配置）</div>
-            <div id="scheduleHint" class="sub">每天按管理员设定的调度时间自动排队执行</div>
+
+        <div id="extraOptionsBox" class="grid-2 hidden" style="margin-top:12px;"></div>
+
+        <div class="auto-daily-row">
+          <div class="auto-daily-meta">
+            <b>自动每日</b>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span id="scheduleHint">--:--</span>
+            <span id="autoDailyCmdHint" class="auto-daily-cmd"></span>
           </div>
           <span id="autoDailyStatusBadge" class="badge">未开启</span>
         </div>
+      </section>
 
-        <!-- Game-specific extra selectors (M7A workflow / BGI one_dragon & plan) -->
-        <div id="extraOptionsBox" class="grid-2 hidden" style="margin-top:12px;"></div>
+      <!-- Sliding MdSegmentedGroup Tab Bar -->
+      <div class="tab-bar-row">
+        <div id="mainTabs" class="md-seg-track" role="tablist">
+          <div id="tabIndicator" class="md-seg-indicator is-instant" aria-hidden="true"></div>
+          <button id="tabListBtn" class="md-seg-btn is-selected" type="button" role="tab" aria-selected="true">
+            <span>任务列表</span>
+            <span id="tabListCount" class="md-seg-count">0</span>
+          </button>
+          <button id="tabConfigBtn" class="md-seg-btn" type="button" role="tab" aria-selected="false">
+            <span>任务配置</span>
+            <span id="tabConfigCount" class="md-seg-count">0</span>
+          </button>
+        </div>
+        <button id="refreshSchemaBtn" type="button" title="刷新" aria-label="刷新">刷新</button>
       </div>
 
-      <div class="card">
-        <h2>
-          <span>📋 每日任务与详细选项</span>
-          <button id="refreshSchemaBtn" class="secondary" type="button">刷新任务列表</button>
-        </h2>
-        <div class="sub" style="margin-bottom:10px;">
-          勾选需要执行的每日任务，可用 ↑ / ↓ 调整执行顺序；点击「配置项」展开修改该任务的个人专属参数。
-        </div>
-        <div id="taskList" class="task-list"></div>
+      <!-- Tab 1: Task List (Unified Toggles + Priority Blocks + Nested Child Order) -->
+      <div id="taskListPane" class="tab-pane">
+        <div id="taskList" class="block-stack"></div>
+      </div>
+
+      <!-- Tab 2: Task Config (Pure Parameter Tuning) -->
+      <div id="taskConfigPane" class="tab-pane hidden">
+        <div id="taskConfigList" class="cfg-stack"></div>
       </div>
 
       <div class="sticky-bar">
         <div class="sticky-bar-inner">
-          <button id="saveBtn" type="button">💾 保存个人配置</button>
-          <button id="resetAllBtn" class="danger" type="button">↩️ 恢复当前账号默认</button>
+          <span id="dirtyBadge" class="dirty-pill hidden">未保存</span>
+          <button id="resetAllBtn" class="md-btn md-btn--danger-ghost" type="button">恢复默认</button>
+          <button id="saveBtn" class="md-btn md-btn--filled" type="button">保存</button>
         </div>
       </div>
     </div>
@@ -303,14 +1382,368 @@
     const API = BOOT.api_base;
     const $ = (id) => document.getElementById(id);
 
+    const PREF_KEY_THEME = 'cgm_theme';
+    let syColorScheme = 'dark';
+    let activeTab = 'list'; // 'list' | 'config'
+    let openSelectCleanup = null;
+
+    function safeStorageGet(k) {
+      try { return (typeof window !== 'undefined' && window.localStorage) ? window.localStorage.getItem(k) : null; } catch (_) { return null; }
+    }
+    function safeStorageSet(k, v) {
+      try { if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem(k, v); } catch (_) {}
+    }
+
+    function setColorScheme(scheme) {
+      syColorScheme = scheme === 'light' ? 'light' : 'dark';
+      if (typeof document !== 'undefined' && document.documentElement) {
+        if (typeof document.documentElement.setAttribute === 'function') document.documentElement.setAttribute('data-theme', syColorScheme);
+        if (document.documentElement.classList && typeof document.documentElement.classList.toggle === 'function') {
+          document.documentElement.classList.toggle('light', syColorScheme === 'light');
+        }
+      }
+      safeStorageSet(PREF_KEY_THEME, syColorScheme);
+    }
+
+    function initThemeToggle() {
+      const saved = safeStorageGet(PREF_KEY_THEME);
+      if (saved === 'light' || saved === 'dark') syColorScheme = saved;
+      else if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        syColorScheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      setColorScheme(syColorScheme);
+      const btn = $('themeToggleBtn');
+      if (btn) btn.onclick = () => setColorScheme(syColorScheme === 'light' ? 'dark' : 'light');
+    }
+
+    /* ========================================================================
+       SVG Helper (Node VM safe — falls back gracefully if createElementNS missing)
+       ======================================================================== */
+    function makeSvg(viewBox, pathMarkupList, cls) {
+      if (typeof document === 'undefined' || typeof document.createElementNS !== 'function') return null;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', viewBox);
+      if (cls) svg.setAttribute('class', cls);
+      svg.setAttribute('aria-hidden', 'true');
+      pathMarkupList.forEach(([tag, attrs]) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        svg.appendChild(el);
+      });
+      return svg;
+    }
+
+    function makeGripIcon() {
+      return makeSvg('0 0 16 16', [
+        ['circle', { cx: 5.5, cy: 3.5, r: 1.25 }],
+        ['circle', { cx: 10.5, cy: 3.5, r: 1.25 }],
+        ['circle', { cx: 5.5, cy: 8, r: 1.25 }],
+        ['circle', { cx: 10.5, cy: 8, r: 1.25 }],
+        ['circle', { cx: 5.5, cy: 12.5, r: 1.25 }],
+        ['circle', { cx: 10.5, cy: 12.5, r: 1.25 }],
+      ]);
+    }
+
+    function makeChevronSvg(cls) {
+      return makeSvg('0 0 24 24', [
+        ['path', { d: 'm6 9 6 6 6-6', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }],
+      ], cls);
+    }
+
+    function makeCheckSvg() {
+      return makeSvg('0 0 24 24', [
+        ['path', { d: 'M20 6 9 17l-5-5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }],
+      ]);
+    }
+
+    function makeTuneSvg() {
+      return makeSvg('0 0 24 24', [
+        ['path', { d: 'M4 7h10M18 7h2M4 17h4M12 17h8' }],
+        ['circle', { cx: 16, cy: 7, r: 2 }],
+        ['circle', { cx: 10, cy: 17, r: 2 }],
+      ]);
+    }
+
+    /* ========================================================================
+       Custom MdSelect (Replaces native <select> visually while keeping DOM parity)
+       ======================================================================== */
+    function closeActiveSelect() {
+      if (typeof openSelectCleanup === 'function') {
+        openSelectCleanup();
+        openSelectCleanup = null;
+      }
+    }
+
+    function wrapWithMdSelect(sel) {
+      if (typeof document === 'undefined' || !document.body || typeof sel.getBoundingClientRect !== 'function') {
+        return sel;
+      }
+      if (sel.classList && typeof sel.classList.add === 'function') sel.classList.add('md-select-native');
+      const wrap = document.createElement('div');
+      wrap.className = 'md-select-wrap';
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'md-select-trigger';
+      trigger.disabled = Boolean(sel.disabled);
+      const lbl = document.createElement('span');
+      lbl.className = 'md-select-trigger-label';
+      trigger.appendChild(lbl);
+      const arrow = makeChevronSvg('md-select-arrow');
+      if (arrow) trigger.appendChild(arrow);
+
+      const syncLabel = () => {
+        const opts = sel.options || [];
+        const matched = Array.from(opts).find((o) => o.value === sel.value) || opts[sel.selectedIndex] || opts[0];
+        lbl.textContent = matched ? matched.textContent : '请选择';
+        trigger.disabled = Boolean(sel.disabled);
+      };
+      syncLabel();
+      sel._syncMdSelect = syncLabel;
+
+      trigger.onclick = (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        if (sel.disabled) return;
+        if (trigger.classList.contains('is-open')) { closeActiveSelect(); return; }
+        closeActiveSelect();
+
+        const menu = document.createElement('div');
+        menu.className = 'md-select-menu';
+        Array.from(sel.options || []).forEach((o) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          const isSel = o.value === sel.value;
+          item.className = 'md-select-option' + (isSel ? ' is-selected' : '');
+          const txt = document.createElement('span');
+          txt.textContent = o.textContent;
+          item.appendChild(txt);
+          if (isSel) {
+            const chk = makeCheckSvg();
+            if (chk) item.appendChild(chk);
+          }
+          item.onclick = () => {
+            sel.value = o.value;
+            syncLabel();
+            closeActiveSelect();
+            if (typeof sel.onchange === 'function') sel.onchange();
+          };
+          menu.appendChild(item);
+        });
+        document.body.appendChild(menu);
+
+        const rect = trigger.getBoundingClientRect();
+        const vh = window.innerHeight || 720;
+        const vw = window.innerWidth || 1024;
+        const estH = Math.min((sel.options.length || 1) * 38 + 14, 260);
+        const width = Math.max(rect.width, 160);
+        const left = Math.min(Math.max(8, rect.left), Math.max(8, vw - width - 8));
+        menu.style.width = `${width}px`;
+        menu.style.left = `${left}px`;
+        if (vh - rect.bottom < estH + 12 && rect.top > estH) {
+          menu.style.bottom = `${vh - rect.top + 6}px`;
+          menu.style.transformOrigin = 'bottom center';
+        } else {
+          menu.style.top = `${rect.bottom + 6}px`;
+        }
+        trigger.classList.add('is-open');
+
+        const onDocClick = (e) => {
+          if (!menu.contains(e.target) && !trigger.contains(e.target)) closeActiveSelect();
+        };
+        const onKey = (e) => { if (e.key === 'Escape') closeActiveSelect(); };
+        const onResize = () => closeActiveSelect();
+        document.addEventListener('mousedown', onDocClick);
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('resize', onResize);
+        window.addEventListener('scroll', onResize, true);
+
+        openSelectCleanup = () => {
+          trigger.classList.remove('is-open');
+          if (menu.parentNode) menu.parentNode.removeChild(menu);
+          document.removeEventListener('mousedown', onDocClick);
+          window.removeEventListener('keydown', onKey);
+          window.removeEventListener('resize', onResize);
+          window.removeEventListener('scroll', onResize, true);
+        };
+      };
+
+      wrap.appendChild(sel);
+      wrap.appendChild(trigger);
+      return wrap;
+    }
+
+    function enhanceStaticSelect(selId) {
+      const sel = $(selId);
+      if (!sel || !sel.parentNode || sel._mdSelectEnhanced) return;
+      sel._mdSelectEnhanced = true;
+      const parent = sel.parentNode;
+      const next = sel.nextSibling;
+      const wrapped = wrapWithMdSelect(sel);
+      if (next) parent.insertBefore(wrapped, next);
+      else parent.appendChild(wrapped);
+    }
+
+    /* ========================================================================
+       Press-and-Drag Block Reorder (Pointer Events — Mouse + Touch Spring Feel)
+       ======================================================================== */
+    function attachBlockDrag(container, itemSelector, handleSelector, onReorder, updateOrderBadge) {
+      if (!container || typeof container.addEventListener !== 'function') return;
+
+      container.addEventListener('pointerdown', (ev) => {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+        const block = target.closest(itemSelector);
+        if (!block || block.parentNode !== container) return;
+
+        const handle = target.closest(handleSelector);
+        // Allow immediate drag on handle; on block body skip interactive controls & nested stacks
+        if (!handle && target.closest('button, input, select, textarea, label, a, .md-select-wrap, .drag-nested-wrap')) return;
+        if (typeof ev.stopPropagation === 'function' && container.classList && container.classList.contains('drag-nested-stack')) {
+          ev.stopPropagation();
+        }
+
+        const items = Array.from(container.children).filter((el) => el.matches && el.matches(itemSelector));
+        if (items.length < 2) return;
+
+        const startIdx = items.indexOf(block);
+        if (startIdx < 0) return;
+        const rects = items.map((el) => el.getBoundingClientRect());
+        const centers = rects.map((r) => r.top + r.height / 2);
+        const gap = rects.length > 1 ? Math.max(0, rects[1].top - rects[0].bottom) : 3;
+        const dragSpan = rects[startIdx].height + gap;
+        const startY = ev.clientY;
+        const pointerId = ev.pointerId;
+
+        let active = false;
+        let toIdx = startIdx;
+        let holdTimer = null;
+
+        const beginDrag = () => {
+          if (active) return;
+          active = true;
+          closeActiveSelect();
+          container.classList.add('is-drag-sorting');
+          block.classList.add('is-dragging');
+          try { if (typeof block.setPointerCapture === 'function') block.setPointerCapture(pointerId); } catch (_) {}
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            try { navigator.vibrate(8); } catch (_) {}
+          }
+        };
+
+        if (handle) {
+          ev.preventDefault();
+          beginDrag();
+        } else {
+          holdTimer = setTimeout(beginDrag, 140);
+        }
+
+        const onMove = (moveEv) => {
+          if (moveEv.pointerId !== pointerId) return;
+          const dy = moveEv.clientY - startY;
+          if (!active) {
+            if (Math.abs(dy) > 8) {
+              clearTimeout(holdTimer);
+              cleanup(false);
+            }
+            return;
+          }
+          if (moveEv.cancelable) moveEv.preventDefault();
+          block.style.transform = `translate3d(0, ${dy}px, 0) scale(1.028)`;
+
+          const curCenter = centers[startIdx] + dy;
+          let nextIdx = startIdx;
+          for (let i = 0; i < centers.length; i++) {
+            if (i < startIdx && curCenter < centers[i]) { nextIdx = i; break; }
+            if (i > startIdx && curCenter > centers[i]) { nextIdx = i; }
+          }
+          toIdx = nextIdx;
+
+          items.forEach((el, i) => {
+            if (el === block) return;
+            let shift = 0;
+            if (toIdx < startIdx && i >= toIdx && i < startIdx) shift = dragSpan;
+            else if (toIdx > startIdx && i > startIdx && i <= toIdx) shift = -dragSpan;
+            el.style.transform = shift ? `translate3d(0, ${shift}px, 0)` : '';
+          });
+
+          if (typeof updateOrderBadge === 'function') updateOrderBadge(block, toIdx);
+        };
+
+        const cleanup = (commit) => {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          window.removeEventListener('pointermove', onMove, { passive: false });
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onCancel);
+          if (!active) return;
+          try { if (typeof block.releasePointerCapture === 'function') block.releasePointerCapture(pointerId); } catch (_) {}
+          block.classList.remove('is-dragging');
+          container.classList.remove('is-drag-sorting');
+          items.forEach((el) => { el.style.transform = ''; });
+          if (commit && toIdx !== startIdx) {
+            onReorder(startIdx, toIdx);
+          }
+        };
+
+        const onUp = (upEv) => { if (upEv.pointerId === pointerId) cleanup(true); };
+        const onCancel = (cEv) => { if (cEv.pointerId === pointerId) cleanup(false); };
+
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onCancel);
+      });
+    }
+
+    /* ========================================================================
+       Tab Switching (MdSegmentedGroup Sliding Indicator)
+       ======================================================================== */
+    function updateTabIndicator(instant = false) {
+      const ind = $('tabIndicator');
+      const btn = activeTab === 'list' ? $('tabListBtn') : $('tabConfigBtn');
+      const track = $('mainTabs');
+      if (!ind || !btn || !track) return;
+      const w = btn.offsetWidth || 0;
+      const h = btn.offsetHeight || 0;
+      if (w <= 0) return;
+      if (instant) ind.classList.add('is-instant');
+      ind.style.top = `${btn.offsetTop}px`;
+      ind.style.width = `${w}px`;
+      ind.style.height = `${h}px`;
+      ind.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+      if (instant && typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => ind.classList.remove('is-instant'));
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab === 'config' ? 'config' : 'list';
+      const isList = activeTab === 'list';
+      if ($('tabListBtn')) {
+        $('tabListBtn').classList.toggle('is-selected', isList);
+        if (typeof $('tabListBtn').setAttribute === 'function') $('tabListBtn').setAttribute('aria-selected', String(isList));
+      }
+      if ($('tabConfigBtn')) {
+        $('tabConfigBtn').classList.toggle('is-selected', !isList);
+        if (typeof $('tabConfigBtn').setAttribute === 'function') $('tabConfigBtn').setAttribute('aria-selected', String(!isList));
+      }
+      if ($('taskListPane')) $('taskListPane').classList.toggle('hidden', !isList);
+      if ($('taskConfigPane')) $('taskConfigPane').classList.toggle('hidden', isList);
+      updateTabIndicator(false);
+    }
+
+    /* ========================================================================
+       Application State & Core Logic
+       ======================================================================== */
     let stateData = null;
     let currentGameId = '';
     let currentAccountTag = '';
     let currentSchema = null;
     let draftTasks = [];
+    let displayTaskOrder = [];
     let draftTaskConfigs = {};
     let draftExtra = {};
     let expandedTasks = new Set();
+    let expandedRoutineParents = new Set();
+    let routineExpandInitialized = false;
     let renderedTaskCards = new Map();
     let renderedTaskRows = new Map();
     let isDirty = false;
@@ -326,16 +1759,63 @@
       },
     };
 
+    function isRoutineField(taskId, f) {
+      if (!f) return false;
+      const val = getFieldValue(taskId, f);
+      return String(f.kind || '') === 'routine_items' || isRoutineItemsList(val) || isRoutineItemsList(f.default);
+    }
+
+    function isDupQueueField(f) {
+      if (!f) return false;
+      const opts = Array.isArray(f.options) ? f.options : [];
+      return String(f.kind || '') === 'multi_selection' && opts.length > 0 && Boolean(f.allow_duplication);
+    }
+
+    function isNestedOrderField(taskId, f) {
+      return isRoutineField(taskId, f) || isDupQueueField(f);
+    }
+
+    function getRoutineFields() {
+      const cfgMap = (currentSchema && currentSchema.task_configs) || {};
+      const out = [];
+      orderedTasks().forEach((t) => {
+        const c = cfgMap[t.id];
+        if (!c || !Array.isArray(c.fields)) return;
+        c.fields.forEach((f) => {
+          if (isRoutineField(t.id, f)) out.push({ task: t, field: f });
+        });
+      });
+      return out;
+    }
+
+    function getNestedOrderFieldsForTask(taskId) {
+      const cfgMap = (currentSchema && currentSchema.task_configs) || {};
+      const c = cfgMap[taskId];
+      if (!c || !Array.isArray(c.fields)) return [];
+      return c.fields.filter((f) => isNestedOrderField(taskId, f));
+    }
+
+    function getConfigFieldsForTask(taskId) {
+      const cfgMap = (currentSchema && currentSchema.task_configs) || {};
+      const c = cfgMap[taskId];
+      if (!c || !Array.isArray(c.fields)) return [];
+      return c.fields.filter((f) => !isNestedOrderField(taskId, f));
+    }
+
+    function getConfigurableTasks() {
+      return orderedTasks().filter((t) => getConfigFieldsForTask(t.id).length > 0);
+    }
+
+    function updateTabCounts() {
+      if ($('tabListCount')) $('tabListCount').textContent = String(draftTasks.length);
+      if ($('tabConfigCount')) $('tabConfigCount').textContent = String(getConfigurableTasks().length);
+      updateTabIndicator(true);
+    }
+
     function setDirty(dirty) {
       isDirty = Boolean(dirty);
       const badge = $('dirtyBadge');
       if (badge) badge.classList.toggle('hidden', !isDirty);
-      [$('saveBtn'), $('saveBtnTop')].forEach((btn) => {
-        if (btn) btn.classList.toggle('is-dirty', isDirty);
-      });
-      document.querySelectorAll('.btn-save-inline').forEach((btn) => {
-        btn.classList.toggle('is-dirty', isDirty);
-      });
     }
 
     function showToast(msg, type = '') {
@@ -344,14 +1824,15 @@
       el.textContent = msg;
       el.className = 'floating-toast' + (type ? ' ' + type : '');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
     function setBanner(msg, type = '', toast = false) {
       const el = $('statusBanner');
-      el.className = 'banner' + (type ? ' ' + type : '');
-      el.textContent = msg;
-      if (toast) showToast(msg, type);
+      const isQuiet = !msg || type === 'ok' || type === 'quiet';
+      el.className = 'banner' + (isQuiet ? ' is-quiet' : (type ? ' ' + type : ''));
+      el.textContent = msg || '';
+      if (toast && msg) showToast(msg, type);
     }
 
     function updateCountdown() {
@@ -361,13 +1842,13 @@
         badge.className = 'badge err';
         badge.textContent = '已过期';
         $('editorWrap').classList.add('hidden');
-        setBanner('配置链接已过期，请返回 QQ 重新获取。', 'err');
+        setBanner('链接已过期，请返回 QQ 重新获取', 'err');
         return;
       }
       const m = Math.floor(remain / 60);
       const s = String(remain % 60).padStart(2, '0');
       badge.className = remain < 90 ? 'badge warn' : 'badge';
-      badge.textContent = `剩余 ${m}:${s}`;
+      badge.textContent = `${m}:${s}`;
     }
 
     async function apiFetch(path, opts = {}) {
@@ -381,7 +1862,7 @@
       if (data.expired) {
         $('editorWrap').classList.add('hidden');
         $('pinGateCard').classList.add('hidden');
-        setBanner(data.message || '链接已失效，请返回 QQ 重新获取。', 'err');
+        setBanner(data.message || '链接已失效，请返回 QQ 重新获取', 'err');
       } else if (data.claim_conflict) {
         $('editorWrap').classList.add('hidden');
         $('pinGateCard').classList.add('hidden');
@@ -413,22 +1894,23 @@
       if (!data.games || data.games.length === 0) {
         $('emptyCard').classList.remove('hidden');
         $('editorWrap').classList.add('hidden');
-        setBanner('未检测到绑定账号', 'warn');
         return;
       }
       $('emptyCard').classList.add('hidden');
       $('editorWrap').classList.remove('hidden');
+      updateTabIndicator(true);
 
       const gameSel = $('gameSelect');
       gameSel.textContent = '';
       data.games.forEach((g) => {
         const opt = document.createElement('option');
         opt.value = g.game_id;
-        opt.textContent = `${g.display_name} (${g.game_id})`;
+        opt.textContent = g.display_name || g.game_id;
         gameSel.appendChild(opt);
       });
       currentGameId = data.selected_game_id || data.games[0].game_id;
       gameSel.value = currentGameId;
+      if (typeof gameSel._syncMdSelect === 'function') gameSel._syncMdSelect();
       await onGameChanged(false);
     }
 
@@ -440,16 +1922,14 @@
       (g.accounts || []).forEach((a) => {
         const opt = document.createElement('option');
         opt.value = a.account_tag;
-        const validTag = a.session_valid ? '有效' : '需重登';
-        opt.textContent = `${a.alias} (${validTag})`;
+        opt.textContent = a.session_valid ? a.alias : `${a.alias}（需重登）`;
         accSel.appendChild(opt);
       });
       const activeAcc = (g.accounts || []).find((a) => a.alias === g.active_alias) || g.accounts[0];
       currentAccountTag = activeAcc ? activeAcc.account_tag : '';
       accSel.value = currentAccountTag;
-      $('scheduleHint').textContent = g.auto_daily_enabled
-        ? `当前游戏每日定时：每天 ${g.auto_daily_time}（单任务超时 ${g.task_timeout_minutes} 分钟）`
-        : `管理员暂未启用该游戏的每日定时调度（手动运行仍生效）`;
+      if (typeof accSel._syncMdSelect === 'function') accSel._syncMdSelect();
+      $('scheduleHint').textContent = g.auto_daily_enabled ? g.auto_daily_time : '未定时';
       syncDraftFromAccount();
       await loadSchema(forceRefresh);
     }
@@ -466,34 +1946,64 @@
       }
       const cmdHint = $('autoDailyCmdHint');
       if (cmdHint) {
-        const trig = g.trigger || g.game_id || '<游戏触发词>';
-        cmdHint.textContent = `自动每日状态：${autoEnabled ? '已开启' : '未开启'}（请通过 QQ 命令「${trig}开启自动每日 / ${trig}关闭自动每日」配置）`;
+        const trig = g.trigger || g.game_id || '';
+        cmdHint.textContent = trig ? `${trig}开启自动每日` : '';
       }
       draftTasks = Array.isArray(acc.tasks) && acc.tasks.length ? [...acc.tasks] : [...(g.default_tasks || [])];
+      displayTaskOrder = [...draftTasks];
       draftTaskConfigs = JSON.parse(JSON.stringify(acc.task_configs || {}));
       draftExtra = JSON.parse(JSON.stringify(acc.extra_options || {}));
       invalidJsonFields.clear();
       setDirty(false);
+      updateTabCounts();
     }
 
     async function loadSchema(refresh) {
-      setBanner(refresh ? '正在向 CloudGameManager 刷新最新任务与配置项...' : '正在加载游戏任务列表...');
+      if (refresh) setBanner('正在刷新...', 'quiet');
       const { status, data } = await apiFetch(`/game/${encodeURIComponent(currentGameId)}/schema?refresh=${refresh ? '1' : '0'}`);
       if (status !== 200 || !data.ok) {
         currentSchema = null;
-        setBanner(data.message || '加载任务列表失败', 'err');
+        setBanner(data.message || '加载失败', 'err');
         renderExtraOptions();
         renderTaskList();
         return;
       }
       currentSchema = data.schema;
-      if (data.warning) {
-        setBanner(data.warning, 'warn');
-      } else {
-        setBanner(`已加载 ${currentSchema.tasks.length} 个可用任务，修改后请点击底部「保存个人配置」。`, 'ok');
+      if (data.warning) setBanner(data.warning, 'warn');
+      else setBanner('', 'quiet');
+
+      // Keep displayTaskOrder synced with schema while preserving existing slot positions
+      const schemaTaskIds = ((currentSchema && currentSchema.tasks) || []).map((t) => t.id);
+      const nextOrder = [];
+      const seen = new Set();
+      [...displayTaskOrder, ...draftTasks, ...schemaTaskIds].forEach((tid) => {
+        if (tid && !seen.has(tid) && (draftTasks.includes(tid) || schemaTaskIds.includes(tid))) {
+          seen.add(tid);
+          nextOrder.push(tid);
+        }
+      });
+      displayTaskOrder = nextOrder;
+
+      // Auto-expand first configurable enabled task when entering Task Config
+      if (expandedTasks.size === 0) {
+        const cfgs = getConfigurableTasks();
+        const firstEnabled = cfgs.find((t) => draftTasks.includes(t.id)) || cfgs[0];
+        if (firstEnabled) expandedTasks.add(firstEnabled.id);
       }
+
+      // Auto-expand enabled tasks that own nested sub-order lists on initial load
+      if (!routineExpandInitialized) {
+        routineExpandInitialized = true;
+        orderedTasks().forEach((task) => {
+          if (draftTasks.includes(task.id) && getNestedOrderFieldsForTask(task.id).length > 0) {
+            expandedRoutineParents.add(task.id);
+          }
+        });
+      }
+
       renderExtraOptions();
       renderTaskList();
+      updateTabIndicator(true);
     }
 
     function renderExtraOptions() {
@@ -502,98 +2012,66 @@
       if (!currentSchema) { box.classList.add('hidden'); return; }
       let hasAny = false;
 
-      if (Array.isArray(currentSchema.workflows) && currentSchema.workflows.length > 0) {
+      const buildExtraSelect = (labelText, items, getVal, getLbl, curVal, onPick, emptyLabel) => {
         hasAny = true;
         const wrap = document.createElement('div');
         const lbl = document.createElement('label');
         lbl.className = 'field-label';
-        lbl.textContent = 'M7A 工作流（可选，优先于任务列表）';
+        lbl.textContent = labelText;
         const sel = document.createElement('select');
         const emptyOpt = document.createElement('option');
         emptyOpt.value = '';
-        emptyOpt.textContent = '（不使用工作流，按勾任务执行）';
+        emptyOpt.textContent = emptyLabel;
         sel.appendChild(emptyOpt);
-        currentSchema.workflows.forEach((w) => {
-          const name = typeof w === 'string' ? w : (w && typeof w === 'object' ? (w.name || w.id || '') : '');
-          if (!name) return;
+        items.forEach((it) => {
+          const v = getVal(it);
+          if (!v) return;
           const opt = document.createElement('option');
-          opt.value = String(name);
-          opt.textContent = String(name);
+          opt.value = String(v);
+          opt.textContent = String(getLbl(it));
           sel.appendChild(opt);
         });
-        sel.value = draftExtra.workflow_name || '';
-        sel.onchange = () => {
-          if (sel.value) draftExtra.workflow_name = sel.value;
-          else delete draftExtra.workflow_name;
-          setDirty(true);
-        };
+        sel.value = curVal || '';
+        sel.onchange = () => { onPick(sel.value); setDirty(true); };
         wrap.appendChild(lbl);
-        wrap.appendChild(sel);
+        wrap.appendChild(wrapWithMdSelect(sel));
         box.appendChild(wrap);
+      };
+
+      if (Array.isArray(currentSchema.workflows) && currentSchema.workflows.length > 0) {
+        buildExtraSelect(
+          '工作流',
+          currentSchema.workflows,
+          (w) => (typeof w === 'string' ? w : (w && typeof w === 'object' ? (w.name || w.id || '') : '')),
+          (w) => (typeof w === 'string' ? w : (w && typeof w === 'object' ? (w.name || w.id || '') : '')),
+          draftExtra.workflow_name,
+          (v) => { if (v) draftExtra.workflow_name = v; else delete draftExtra.workflow_name; },
+          '不使用',
+        );
       }
 
       if (Array.isArray(currentSchema.one_dragon_configs) && currentSchema.one_dragon_configs.length > 0) {
-        hasAny = true;
-        const wrap = document.createElement('div');
-        const lbl = document.createElement('label');
-        lbl.className = 'field-label';
-        lbl.textContent = 'BetterGI 一条龙配置方案';
-        const sel = document.createElement('select');
-        const emptyOpt = document.createElement('option');
-        emptyOpt.value = '';
-        emptyOpt.textContent = '（使用默认方案）';
-        sel.appendChild(emptyOpt);
-        currentSchema.one_dragon_configs.forEach((rawName) => {
-          const name = typeof rawName === 'object' && rawName !== null
-            ? (rawName.name || rawName.label || rawName.value || rawName.id || '')
-            : String(rawName ?? '');
-          if (!name) return;
-          const opt = document.createElement('option');
-          opt.value = name;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        });
-        sel.value = draftExtra.one_dragon_config || '';
-        sel.onchange = () => {
-          if (sel.value) draftExtra.one_dragon_config = sel.value;
-          else delete draftExtra.one_dragon_config;
-          setDirty(true);
-        };
-        wrap.appendChild(lbl);
-        wrap.appendChild(sel);
-        box.appendChild(wrap);
+        buildExtraSelect(
+          '一条龙方案',
+          currentSchema.one_dragon_configs,
+          (r) => (typeof r === 'object' && r !== null ? (r.name || r.label || r.value || r.id || '') : String(r ?? '')),
+          (r) => (typeof r === 'object' && r !== null ? (r.name || r.label || r.value || r.id || '') : String(r ?? '')),
+          draftExtra.one_dragon_config,
+          (v) => { if (v) draftExtra.one_dragon_config = v; else delete draftExtra.one_dragon_config; },
+          '默认',
+        );
       }
 
       if (Array.isArray(currentSchema.plans) && currentSchema.plans.length > 0) {
-        hasAny = true;
-        const wrap = document.createElement('div');
-        const lbl = document.createElement('label');
-        lbl.className = 'field-label';
-        lbl.textContent = 'BetterGI Pulonia 任务计划（可选）';
-        const sel = document.createElement('select');
-        const emptyOpt = document.createElement('option');
-        emptyOpt.value = '';
-        emptyOpt.textContent = '（不使用计划，按勾选任务执行）';
-        sel.appendChild(emptyOpt);
-        currentSchema.plans.forEach((p) => {
-          if (!p || typeof p !== 'object') return;
-          const pid = p.id || p.plan_id || '';
-          const pname = p.name || pid;
-          if (!pid) return;
-          const opt = document.createElement('option');
-          opt.value = String(pid);
-          opt.textContent = String(pname);
-          sel.appendChild(opt);
-        });
-        sel.value = draftExtra.plan_id || '';
-        sel.onchange = () => {
-          if (sel.value) draftExtra.plan_id = sel.value;
-          else delete draftExtra.plan_id;
-          setDirty(true);
-        };
-        wrap.appendChild(lbl);
-        wrap.appendChild(sel);
-        box.appendChild(wrap);
+        buildExtraSelect(
+          '任务计划',
+          currentSchema.plans,
+          (p) => (p && typeof p === 'object' ? (p.id || p.plan_id || '') : ''),
+          (p) => (p && typeof p === 'object' ? (p.name || p.id || p.plan_id || '') : ''),
+          draftExtra.plan_id,
+          (v) => { if (v) draftExtra.plan_id = v; else delete draftExtra.plan_id; },
+          '不使用',
+        );
       }
 
       box.classList.toggle('hidden', !hasAny);
@@ -603,29 +2081,29 @@
       const schemaTasks = (currentSchema && currentSchema.tasks) || [];
       const byId = new Map(schemaTasks.map((t) => [t.id, t]));
       const result = [];
-      draftTasks.forEach((tid) => {
+      const seen = new Set();
+      const pushId = (tid) => {
+        if (!tid || seen.has(tid)) return;
+        seen.add(tid);
         result.push(byId.get(tid) || { id: tid, name: tid, description: '' });
-      });
-      schemaTasks.forEach((t) => {
-        if (!draftTasks.includes(t.id)) result.push(t);
-      });
+      };
+      displayTaskOrder.forEach(pushId);
+      draftTasks.forEach(pushId);
+      schemaTasks.forEach((t) => pushId(t.id));
+      displayTaskOrder = result.map((t) => t.id);
       return result;
     }
 
     function getFieldValue(taskId, field) {
       const overrides = draftTaskConfigs[taskId];
-      if (overrides && Object.prototype.hasOwnProperty.call(overrides, field.key)) {
-        return overrides[field.key];
-      }
+      if (overrides && Object.prototype.hasOwnProperty.call(overrides, field.key)) return overrides[field.key];
       return field.value !== undefined ? field.value : field.default;
     }
 
     function computeFieldVisibility(taskId, fields) {
       const fieldByKey = new Map();
       const controllers = new Map();
-      fields.forEach((f) => {
-        if (f && f.key) fieldByKey.set(f.key, f);
-      });
+      fields.forEach((f) => { if (f && f.key) fieldByKey.set(f.key, f); });
       fields.forEach((f) => {
         if (!f || !f.key || !f.sub_configs || typeof f.sub_configs !== 'object') return;
         Object.entries(f.sub_configs).forEach(([optVal, childList]) => {
@@ -635,22 +2113,15 @@
             if (!childKey) return;
             if (!controllers.has(childKey)) controllers.set(childKey, []);
             let entry = controllers.get(childKey).find((e) => e.parent === f);
-            if (!entry) {
-              entry = { parent: f, values: new Set() };
-              controllers.get(childKey).push(entry);
-            }
+            if (!entry) { entry = { parent: f, values: new Set() }; controllers.get(childKey).push(entry); }
             entry.values.add(String(optVal));
           });
         });
       });
 
       const matchesParentVal = (values, curVal) => {
-        if (Array.isArray(curVal)) {
-          return curVal.some((v) => matchesParentVal(values, v));
-        }
-        if (typeof curVal === 'boolean') {
-          return values.has(curVal ? 'true' : 'false') || values.has(curVal ? 'True' : 'False');
-        }
+        if (Array.isArray(curVal)) return curVal.some((v) => matchesParentVal(values, v));
+        if (typeof curVal === 'boolean') return values.has(curVal ? 'true' : 'false') || values.has(curVal ? 'True' : 'False');
         return values.has(String(curVal ?? ''));
       };
 
@@ -659,31 +2130,19 @@
       const isVisible = (key) => {
         if (memo.has(key)) return memo.get(key);
         const f = fieldByKey.get(key);
-        if (!f) {
-          memo.set(key, false);
-          return false;
-        }
+        if (!f) { memo.set(key, false); return false; }
         const ctrls = controllers.get(key);
-        if (!ctrls || ctrls.length === 0) {
-          const vis = f.visible !== false;
-          memo.set(key, vis);
-          return vis;
-        }
+        if (!ctrls || ctrls.length === 0) { const vis = f.visible !== false; memo.set(key, vis); return vis; }
         if (visiting.has(key)) return true;
         visiting.add(key);
-        const active = ctrls.some(({ parent, values }) => {
-          if (!isVisible(parent.key)) return false;
-          return matchesParentVal(values, getFieldValue(taskId, parent));
-        });
+        const active = ctrls.some(({ parent, values }) => isVisible(parent.key) && matchesParentVal(values, getFieldValue(taskId, parent)));
         visiting.delete(key);
         memo.set(key, active);
         return active;
       };
 
       const result = new Map();
-      fields.forEach((f) => {
-        if (f && f.key) result.set(f.key, isVisible(f.key));
-      });
+      fields.forEach((f) => { if (f && f.key) result.set(f.key, isVisible(f.key)); });
       return result;
     }
 
@@ -695,9 +2154,7 @@
       if (!fields.length || !rowMap) return;
       const visMap = computeFieldVisibility(taskId, fields);
       rowMap.forEach((rowEl, fk) => {
-        if (visMap.has(fk) && rowEl && rowEl.classList) {
-          rowEl.classList.toggle('hidden', !visMap.get(fk));
-        }
+        if (visMap.has(fk) && rowEl && rowEl.classList) rowEl.classList.toggle('hidden', !visMap.get(fk));
       });
     }
 
@@ -712,10 +2169,8 @@
       if (val === null || val === undefined) return '';
       if (typeof val === 'object') {
         if (!Array.isArray(val)) {
-          const candidate = val.label ?? val.name ?? val.title ?? val.text ?? val.value ?? val.id ?? val.key;
-          if (candidate !== undefined && candidate !== null && typeof candidate !== 'object') {
-            return String(candidate);
-          }
+          const c = val.label ?? val.name ?? val.title ?? val.text ?? val.value ?? val.id ?? val.key;
+          if (c !== undefined && c !== null && typeof c !== 'object') return String(c);
         }
         try { return JSON.stringify(val); } catch (_) { return ''; }
       }
@@ -736,9 +2191,7 @@
     function resolveOptionLabel(field, rawOpt, idx, resolvedVal) {
       if (rawOpt !== null && typeof rawOpt === 'object' && !Array.isArray(rawOpt)) {
         const own = rawOpt.label ?? rawOpt.name ?? rawOpt.title ?? rawOpt.text;
-        if (own !== undefined && own !== null && String(own).trim() !== '') {
-          return formatDisplayScalar(own);
-        }
+        if (own !== undefined && own !== null && String(own).trim() !== '') return formatDisplayScalar(own);
       }
       const labels = field && field.option_labels;
       const valKey = String(resolvedVal);
@@ -754,9 +2207,7 @@
       const rmeta = field && field.routine_meta;
       if (rmeta && typeof rmeta === 'object' && !Array.isArray(rmeta)) {
         const info = rmeta[valKey];
-        if (info && typeof info === 'object' && info.label) {
-          return String(info.label);
-        }
+        if (info && typeof info === 'object' && info.label) return String(info.label);
       }
       return formatDisplayScalar(resolvedVal);
     }
@@ -785,21 +2236,14 @@
         seen.add(sid);
         items.push({ id: sid, enabled: Boolean(enabled) });
       };
-
-      if (isRoutineItemsList(currentVal)) {
-        currentVal.forEach((it) => addItem(it.id, it.enabled));
-      } else if (Array.isArray(currentVal) && currentVal.length > 0 && currentVal.every((x) => typeof x === 'string')) {
+      if (isRoutineItemsList(currentVal)) currentVal.forEach((it) => addItem(it.id, it.enabled));
+      else if (Array.isArray(currentVal) && currentVal.length > 0 && currentVal.every((x) => typeof x === 'string')) {
         const enabledSet = new Set(currentVal);
         const canonical = isRoutineItemsList(field.default) ? field.default.map((it) => String(it.id)) : [];
         canonical.forEach((id) => addItem(id, enabledSet.has(id)));
         currentVal.forEach((id) => addItem(id, true));
-      } else if (isRoutineItemsList(field.default)) {
-        field.default.forEach((it) => addItem(it.id, it.enabled));
-      }
-
-      if (isRoutineItemsList(field.default)) {
-        field.default.forEach((it) => addItem(it.id, it.enabled));
-      }
+      } else if (isRoutineItemsList(field.default)) field.default.forEach((it) => addItem(it.id, it.enabled));
+      if (isRoutineItemsList(field.default)) field.default.forEach((it) => addItem(it.id, it.enabled));
       if (Array.isArray(field.options)) {
         field.options.forEach((o) => {
           const v = resolveOptionValue(o);
@@ -813,11 +2257,7 @@
     function renderJsonTextarea(taskId, field, currentVal, locked) {
       const ta = document.createElement('textarea');
       const fallbackVal = Array.isArray(field.default) ? [] : {};
-      try {
-        ta.value = JSON.stringify(currentVal ?? fallbackVal, null, 2);
-      } catch (_) {
-        ta.value = '';
-      }
+      try { ta.value = JSON.stringify(currentVal ?? fallbackVal, null, 2); } catch (_) { ta.value = ''; }
       ta.disabled = locked;
       const fieldId = `${taskId}:${field.key}`;
       const commitJson = () => {
@@ -837,6 +2277,28 @@
       return ta;
     }
 
+    function jumpToTaskConfig(taskId) {
+      // If this task only has nested order lists (no pure parameter fields), jump to it inside Task List
+      if (getConfigFieldsForTask(taskId).length === 0 && getNestedOrderFieldsForTask(taskId).length > 0) {
+        expandedRoutineParents.add(taskId);
+        switchTab('list');
+        renderTaskList();
+        const box = $('taskList');
+        const targetBlock = box && box.querySelector ? box.querySelector(`.drag-block[data-task-id="${taskId}"]`) : null;
+        if (targetBlock && typeof targetBlock.scrollIntoView === 'function') {
+          targetBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      expandedTasks.add(taskId);
+      switchTab('config');
+      renderTaskConfigList();
+      const targetCard = renderedTaskCards.get(taskId);
+      if (targetCard && typeof targetCard.scrollIntoView === 'function') {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function renderFieldControl(taskId, field) {
       const row = document.createElement('div');
       const kind = String(field.kind || 'text');
@@ -845,23 +2307,16 @@
 
       if (kind === 'boolean') {
         row.className = 'opt-row inline';
-        const left = document.createElement('div');
         const title = document.createElement('div');
-        title.style.fontSize = '13px';
+        title.className = 'opt-title';
         title.textContent = (locked ? '🔒 ' : '') + (field.label || field.key);
-        left.appendChild(title);
-        if (field.description || locked) {
-          const meta = document.createElement('div');
-          meta.className = 'opt-meta';
-          meta.textContent = locked ? '安全策略已锁定开启，不可修改' : String(field.description);
-          left.appendChild(meta);
-        }
         const cb = document.createElement('input');
         cb.type = 'checkbox';
+        cb.className = 'md-switch md-switch--sm';
         cb.checked = Boolean(currentVal);
         cb.disabled = locked;
         cb.onchange = () => setFieldValue(taskId, field.key, cb.checked);
-        row.appendChild(left);
+        row.appendChild(title);
         row.appendChild(cb);
         return row;
       }
@@ -872,22 +2327,15 @@
       lbl.style.marginBottom = '0';
       lbl.textContent = (locked ? '🔒 ' : '') + (field.label || field.key);
       row.appendChild(lbl);
-      if (field.description) {
-        const meta = document.createElement('div');
-        meta.className = 'opt-meta';
-        meta.textContent = String(field.description);
-        row.appendChild(meta);
-      }
 
+      /* Routine Items — Expressive draggable block stack (zero arrows) */
       if (kind === 'routine_items' || isRoutineItemsList(currentVal) || isRoutineItemsList(field.default)) {
         const rmeta = (field && field.routine_meta && typeof field.routine_meta === 'object') ? field.routine_meta : {};
         const items = normalizeRoutineItemsForUi(field, currentVal);
         const listBox = document.createElement('div');
         listBox.className = 'routine-list';
 
-        const commitRoutine = () => {
-          setFieldValue(taskId, field.key, items.map((it) => ({ id: it.id, enabled: Boolean(it.enabled) })));
-        };
+        const commitRoutine = () => setFieldValue(taskId, field.key, items.map((it) => ({ id: it.id, enabled: Boolean(it.enabled) })));
 
         const renderRoutineItems = () => {
           listBox.textContent = '';
@@ -896,12 +2344,22 @@
             const info = (rmeta[item.id] && typeof rmeta[item.id] === 'object') ? rmeta[item.id] : {};
             const exclGroup = info.exclusive_group || null;
             const itemRow = document.createElement('div');
-            itemRow.className = 'routine-item';
+            itemRow.className = 'sub-block';
 
-            const leftLabel = document.createElement('label');
-            leftLabel.className = 'routine-left';
+            const leftBox = document.createElement('div');
+            leftBox.className = 'sub-block-left';
+
+            if (!locked && items.length > 1) {
+              const handle = document.createElement('span');
+              handle.className = 'drag-handle';
+              const grip = makeGripIcon();
+              if (grip) handle.appendChild(grip);
+              leftBox.appendChild(handle);
+            }
+
             const cb = document.createElement('input');
             cb.type = 'checkbox';
+            cb.className = 'md-switch md-switch--sm';
             cb.checked = Boolean(item.enabled);
             cb.disabled = locked;
             chkById.set(item.id, cb);
@@ -921,74 +2379,46 @@
             };
 
             const nameSpan = document.createElement('span');
-            nameSpan.className = 'routine-name';
+            nameSpan.className = 'sub-block-name';
             nameSpan.textContent = resolveOptionLabel(field, item.id, idx, item.id);
-            leftLabel.appendChild(cb);
-            leftLabel.appendChild(nameSpan);
+            leftBox.appendChild(cb);
+            leftBox.appendChild(nameSpan);
             if (exclGroup) {
               const tag = document.createElement('span');
               tag.className = 'routine-tag';
               tag.textContent = '互斥';
-              leftLabel.appendChild(tag);
+              leftBox.appendChild(tag);
             }
 
             const actions = document.createElement('div');
-            actions.className = 'routine-actions';
+            actions.className = 'sub-block-actions';
             const jumpTargets = ROUTINE_ITEM_TARGET_TASKS[currentGameId] || {};
             const jumpTaskId = jumpTargets[item.id];
             const schemaCfgMap = (currentSchema && currentSchema.task_configs) || {};
             if (jumpTaskId && schemaCfgMap[jumpTaskId]) {
               const jumpBtn = document.createElement('button');
               jumpBtn.type = 'button';
-              jumpBtn.className = 'secondary';
+              jumpBtn.className = 'md-btn md-btn--ghost';
               jumpBtn.textContent = '配置目标 ↗';
-              jumpBtn.title = `展开并跳转到「${schemaCfgMap[jumpTaskId].name || jumpTaskId}」配置目标`;
-              jumpBtn.onclick = () => {
-                expandedTasks.add(jumpTaskId);
-                renderTaskList();
-                const targetCard = renderedTaskCards.get(jumpTaskId);
-                if (targetCard && typeof targetCard.scrollIntoView === 'function') {
-                  targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              };
+              jumpBtn.onclick = () => jumpToTaskConfig(jumpTaskId);
               actions.appendChild(jumpBtn);
             }
-            if (!locked && items.length > 1) {
-              const upBtn = document.createElement('button');
-              upBtn.type = 'button';
-              upBtn.className = 'secondary';
-              upBtn.textContent = '↑';
-              upBtn.disabled = idx <= 0;
-              upBtn.onclick = () => {
-                if (idx > 0) {
-                  [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
-                  commitRoutine();
-                  renderRoutineItems();
-                }
-              };
-              const dnBtn = document.createElement('button');
-              dnBtn.type = 'button';
-              dnBtn.className = 'secondary';
-              dnBtn.textContent = '↓';
-              dnBtn.disabled = idx >= items.length - 1;
-              dnBtn.onclick = () => {
-                if (idx < items.length - 1) {
-                  [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
-                  commitRoutine();
-                  renderRoutineItems();
-                }
-              };
-              actions.appendChild(upBtn);
-              actions.appendChild(dnBtn);
-            }
 
-            itemRow.appendChild(leftLabel);
+            itemRow.appendChild(leftBox);
             itemRow.appendChild(actions);
             listBox.appendChild(itemRow);
           });
         };
 
         renderRoutineItems();
+        if (!locked && items.length > 1) {
+          attachBlockDrag(listBox, '.sub-block', '.drag-handle', (from, to) => {
+            const [moved] = items.splice(from, 1);
+            items.splice(to, 0, moved);
+            commitRoutine();
+            renderRoutineItems();
+          });
+        }
         row.appendChild(listBox);
         return row;
       }
@@ -1000,13 +2430,11 @@
         opts.forEach((o, idx) => {
           const opt = document.createElement('option');
           const v = resolveOptionValue(o);
-          const l = resolveOptionLabel(field, o, idx, v);
           opt.value = JSON.stringify(v);
-          opt.textContent = l;
+          opt.textContent = resolveOptionLabel(field, o, idx, v);
           sel.appendChild(opt);
         });
-        const serialized = JSON.stringify(currentVal);
-        sel.value = serialized;
+        sel.value = JSON.stringify(currentVal);
         if (sel.selectedIndex === -1 && currentVal !== undefined && currentVal !== null) {
           const fallbackOpt = Array.from(sel.options).find((o) => {
             try { return String(JSON.parse(o.value)) === String(currentVal); } catch (_) { return false; }
@@ -1016,20 +2444,19 @@
         sel.onchange = () => {
           try { setFieldValue(taskId, field.key, JSON.parse(sel.value)); } catch (_) {}
         };
-        row.appendChild(sel);
+        row.appendChild(wrapWithMdSelect(sel));
         return row;
       }
 
+      /* Allow-duplication Queue — Expressive draggable block stack (zero arrows) */
       if (kind === 'multi_selection' && opts.length > 0 && Boolean(field.allow_duplication)) {
         const normalizedOpts = opts.map((o, idx) => {
           const v = resolveOptionValue(o);
-          const l = resolveOptionLabel(field, o, idx, v);
-          return { raw: o, value: v, label: l };
+          return { raw: o, value: v, label: resolveOptionLabel(field, o, idx, v) };
         });
         const labelForValue = (val) => {
-          const matched = normalizedOpts.find((entry) => entry.value === val || String(entry.value) === String(val));
-          if (matched) return matched.label;
-          return resolveOptionLabel(field, val, -1, val);
+          const matched = normalizedOpts.find((e) => e.value === val || String(e.value) === String(val));
+          return matched ? matched.label : resolveOptionLabel(field, val, -1, val);
         };
 
         const queue = Array.isArray(currentVal) ? [...currentVal] : [];
@@ -1038,9 +2465,7 @@
         const listBox = document.createElement('div');
         listBox.className = 'dup-queue-list';
 
-        const commitQueue = () => {
-          setFieldValue(taskId, field.key, [...queue]);
-        };
+        const commitQueue = () => setFieldValue(taskId, field.key, [...queue]);
 
         const renderQueue = () => {
           listBox.textContent = '';
@@ -1053,15 +2478,22 @@
           }
           queue.forEach((val, idx) => {
             const itemRow = document.createElement('div');
-            itemRow.className = 'dup-queue-item';
+            itemRow.className = 'sub-block';
 
             const leftBox = document.createElement('div');
-            leftBox.className = 'dup-queue-left';
+            leftBox.className = 'sub-block-left';
+            if (!locked && queue.length > 1) {
+              const handle = document.createElement('span');
+              handle.className = 'drag-handle';
+              const grip = makeGripIcon();
+              if (grip) handle.appendChild(grip);
+              leftBox.appendChild(handle);
+            }
             const idxBadge = document.createElement('span');
             idxBadge.className = 'dup-queue-index';
             idxBadge.textContent = `${idx + 1}.`;
             const lblSpan = document.createElement('span');
-            lblSpan.className = 'dup-queue-label';
+            lblSpan.className = 'sub-block-name';
             lblSpan.textContent = labelForValue(val);
             leftBox.appendChild(idxBadge);
             leftBox.appendChild(lblSpan);
@@ -1069,64 +2501,42 @@
 
             if (!locked) {
               const actions = document.createElement('div');
-              actions.className = 'dup-queue-actions';
-
-              const upBtn = document.createElement('button');
-              upBtn.type = 'button';
-              upBtn.className = 'secondary';
-              upBtn.textContent = '↑';
-              upBtn.title = '上移';
-              upBtn.disabled = idx <= 0;
-              upBtn.onclick = () => {
-                if (idx > 0) {
-                  [queue[idx - 1], queue[idx]] = [queue[idx], queue[idx - 1]];
-                  commitQueue();
-                  renderQueue();
-                }
-              };
-
-              const dnBtn = document.createElement('button');
-              dnBtn.type = 'button';
-              dnBtn.className = 'secondary';
-              dnBtn.textContent = '↓';
-              dnBtn.title = '下移';
-              dnBtn.disabled = idx >= queue.length - 1;
-              dnBtn.onclick = () => {
-                if (idx < queue.length - 1) {
-                  [queue[idx + 1], queue[idx]] = [queue[idx], queue[idx + 1]];
-                  commitQueue();
-                  renderQueue();
-                }
-              };
-
+              actions.className = 'sub-block-actions';
               const rmBtn = document.createElement('button');
               rmBtn.type = 'button';
-              rmBtn.className = 'danger';
+              rmBtn.className = 'md-btn md-btn--danger-ghost btn-rm';
               rmBtn.textContent = '×';
-              rmBtn.title = '移除';
-              rmBtn.onclick = () => {
-                queue.splice(idx, 1);
-                commitQueue();
-                renderQueue();
-              };
-
-              actions.appendChild(upBtn);
-              actions.appendChild(dnBtn);
+              rmBtn.onclick = () => { queue.splice(idx, 1); commitQueue(); renderQueue(); };
               actions.appendChild(rmBtn);
               itemRow.appendChild(actions);
             }
-
             listBox.appendChild(itemRow);
           });
         };
 
         renderQueue();
+        if (!locked) {
+          attachBlockDrag(
+            listBox,
+            '.sub-block',
+            '.drag-handle',
+            (from, to) => {
+              const [moved] = queue.splice(from, 1);
+              queue.splice(to, 0, moved);
+              commitQueue();
+              renderQueue();
+            },
+            (el, nextIdx) => {
+              const b = el.querySelector && el.querySelector('.dup-queue-index');
+              if (b) b.textContent = `${nextIdx + 1}.`;
+            },
+          );
+        }
         editor.appendChild(listBox);
 
         if (!locked) {
           const addRow = document.createElement('div');
           addRow.className = 'dup-queue-add-row';
-
           const addSel = document.createElement('select');
           normalizedOpts.forEach((entry) => {
             const opt = document.createElement('option');
@@ -1134,12 +2544,10 @@
             opt.textContent = entry.label;
             addSel.appendChild(opt);
           });
-          if (normalizedOpts.length > 0) {
-            addSel.value = JSON.stringify(normalizedOpts[0].value);
-          }
-
+          if (normalizedOpts.length > 0) addSel.value = JSON.stringify(normalizedOpts[0].value);
           const addBtn = document.createElement('button');
           addBtn.type = 'button';
+          addBtn.className = 'md-btn md-btn--filled';
           addBtn.textContent = '+ 添加目标';
           addBtn.onclick = () => {
             let chosen = normalizedOpts[0].value;
@@ -1150,12 +2558,10 @@
             commitQueue();
             renderQueue();
           };
-
-          addRow.appendChild(addSel);
+          addRow.appendChild(wrapWithMdSelect(addSel));
           addRow.appendChild(addBtn);
           editor.appendChild(addRow);
         }
-
         row.appendChild(editor);
         return row;
       }
@@ -1171,6 +2577,7 @@
           chip.className = 'multi-chip';
           const cb = document.createElement('input');
           cb.type = 'checkbox';
+          cb.className = 'md-check';
           cb.checked = selected.some((x) => x === v || String(x) === String(v));
           cb.disabled = locked;
           cb.onchange = () => {
@@ -1207,34 +2614,25 @@
       }
 
       if (kind === 'list' || kind === 'multi_selection') {
-        if (containsNestedObject(currentVal)) {
-          row.appendChild(renderJsonTextarea(taskId, field, currentVal, locked));
-          return row;
-        }
+        if (containsNestedObject(currentVal)) { row.appendChild(renderJsonTextarea(taskId, field, currentVal, locked)); return row; }
         const inp = document.createElement('input');
         inp.type = 'text';
-        inp.placeholder = '多项请用英文逗号分隔';
+        inp.placeholder = '逗号分隔';
         inp.value = Array.isArray(currentVal) ? currentVal.map((x) => formatDisplayScalar(x)).join(', ') : '';
         inp.disabled = locked;
-        const commitList = () => {
-          const arr = inp.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-          setFieldValue(taskId, field.key, arr);
-        };
+        const commitList = () => setFieldValue(taskId, field.key, inp.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean));
         inp.oninput = commitList;
         inp.onchange = commitList;
         row.appendChild(inp);
         return row;
       }
 
-      if (kind === 'json' || containsNestedObject(currentVal)) {
-        row.appendChild(renderJsonTextarea(taskId, field, currentVal, locked));
-        return row;
-      }
+      if (kind === 'json' || containsNestedObject(currentVal)) { row.appendChild(renderJsonTextarea(taskId, field, currentVal, locked)); return row; }
 
       if (kind === 'multiline') {
         const ta = document.createElement('textarea');
         ta.style.fontFamily = 'inherit';
-        ta.style.fontSize = '13px';
+        ta.style.fontSize = '13.5px';
         ta.value = formatDisplayScalar(currentVal);
         ta.disabled = locked;
         const commitMulti = () => setFieldValue(taskId, field.key, ta.value);
@@ -1255,133 +2653,430 @@
       return row;
     }
 
+    /* ========================================================================
+       Render Tab 1 (Unified Task List with Nested Routine Sub-Stacks)
+       & Tab 2 (Config Only)
+       ======================================================================== */
+    function buildNestedRoutineStack(taskId, field) {
+      const wrap = document.createElement('div');
+      wrap.className = 'drag-nested-wrap';
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      });
+
+      const listBox = document.createElement('div');
+      listBox.className = 'drag-nested-stack';
+
+      const locked = Boolean(field.locked);
+      const rmeta = (field && field.routine_meta && typeof field.routine_meta === 'object') ? field.routine_meta : {};
+      const items = normalizeRoutineItemsForUi(field, getFieldValue(taskId, field));
+
+      const commitRoutine = () => {
+        setFieldValue(taskId, field.key, items.map((it) => ({ id: it.id, enabled: Boolean(it.enabled) })));
+      };
+
+      const renderItems = () => {
+        listBox.textContent = '';
+        const chkById = new Map();
+        items.forEach((item, idx) => {
+          const info = (rmeta[item.id] && typeof rmeta[item.id] === 'object') ? rmeta[item.id] : {};
+          const exclGroup = info.exclusive_group || null;
+          const row = document.createElement('div');
+          row.className = 'sub-block' + (item.enabled ? '' : ' is-muted');
+
+          const left = document.createElement('div');
+          left.className = 'sub-block-left';
+          if (!locked && items.length > 1) {
+            const handle = document.createElement('span');
+            handle.className = 'drag-handle';
+            const grip = makeGripIcon();
+            if (grip) handle.appendChild(grip);
+            left.appendChild(handle);
+          }
+
+          const name = document.createElement('span');
+          name.className = 'sub-block-name';
+          name.textContent = resolveOptionLabel(field, item.id, idx, item.id);
+          left.appendChild(name);
+          if (exclGroup) {
+            const tag = document.createElement('span');
+            tag.className = 'routine-tag';
+            tag.textContent = '互斥';
+            left.appendChild(tag);
+          }
+
+          const right = document.createElement('div');
+          right.className = 'sub-block-actions';
+          const jumpTargets = ROUTINE_ITEM_TARGET_TASKS[currentGameId] || {};
+          const jumpTaskId = jumpTargets[item.id];
+          const schemaCfgMap = (currentSchema && currentSchema.task_configs) || {};
+          if (jumpTaskId && schemaCfgMap[jumpTaskId]) {
+            const jumpBtn = document.createElement('button');
+            jumpBtn.type = 'button';
+            jumpBtn.className = 'md-btn md-btn--ghost';
+            jumpBtn.textContent = '配置目标 ↗';
+            jumpBtn.onclick = () => jumpToTaskConfig(jumpTaskId);
+            right.appendChild(jumpBtn);
+          }
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'md-switch md-switch--sm';
+          cb.checked = Boolean(item.enabled);
+          cb.disabled = locked;
+          chkById.set(item.id, cb);
+          cb.onchange = () => {
+            item.enabled = cb.checked;
+            if (cb.checked && exclGroup) {
+              items.forEach((other) => {
+                const otherInfo = (rmeta[other.id] && typeof rmeta[other.id] === 'object') ? rmeta[other.id] : {};
+                if (other.id !== item.id && otherInfo.exclusive_group === exclGroup) {
+                  other.enabled = false;
+                  const otherCb = chkById.get(other.id);
+                  if (otherCb) otherCb.checked = false;
+                }
+              });
+            }
+            commitRoutine();
+            renderItems();
+          };
+          right.appendChild(cb);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          listBox.appendChild(row);
+        });
+      };
+
+      renderItems();
+      if (!locked && items.length > 1) {
+        attachBlockDrag(listBox, '.sub-block', '.drag-handle', (from, to) => {
+          const [moved] = items.splice(from, 1);
+          items.splice(to, 0, moved);
+          commitRoutine();
+          renderItems();
+        });
+      }
+
+      wrap.appendChild(listBox);
+      return wrap;
+    }
+
+    function buildNestedDupQueueStack(taskId, field) {
+      const wrap = document.createElement('div');
+      wrap.className = 'drag-nested-wrap';
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      });
+
+      const opts = Array.isArray(field.options) ? field.options : [];
+      const locked = Boolean(field.locked);
+      const normalizedOpts = opts.map((o, idx) => {
+        const v = resolveOptionValue(o);
+        return { raw: o, value: v, label: resolveOptionLabel(field, o, idx, v) };
+      });
+      const labelForValue = (val) => {
+        const matched = normalizedOpts.find((e) => e.value === val || String(e.value) === String(val));
+        return matched ? matched.label : resolveOptionLabel(field, val, -1, val);
+      };
+
+      const rawVal = getFieldValue(taskId, field);
+      const queue = Array.isArray(rawVal) ? [...rawVal] : [];
+
+      const editor = document.createElement('div');
+      editor.className = 'dup-queue-editor';
+      const listBox = document.createElement('div');
+      listBox.className = 'drag-nested-stack';
+
+      const commitQueue = () => setFieldValue(taskId, field.key, [...queue]);
+
+      const renderQueue = () => {
+        listBox.textContent = '';
+        if (queue.length === 0) {
+          const emptyHint = document.createElement('div');
+          emptyHint.className = 'dup-queue-empty';
+          emptyHint.textContent = '暂未添加目标，请从下方选择添加；可重复添加同一目标';
+          listBox.appendChild(emptyHint);
+          return;
+        }
+        queue.forEach((val, idx) => {
+          const row = document.createElement('div');
+          row.className = 'sub-block';
+
+          const left = document.createElement('div');
+          left.className = 'sub-block-left';
+          if (!locked && queue.length > 1) {
+            const handle = document.createElement('span');
+            handle.className = 'drag-handle';
+            const grip = makeGripIcon();
+            if (grip) handle.appendChild(grip);
+            left.appendChild(handle);
+          }
+          const idxBadge = document.createElement('span');
+          idxBadge.className = 'dup-queue-index';
+          idxBadge.textContent = `${idx + 1}.`;
+          const name = document.createElement('span');
+          name.className = 'sub-block-name';
+          name.textContent = labelForValue(val);
+          left.appendChild(idxBadge);
+          left.appendChild(name);
+          row.appendChild(left);
+
+          if (!locked) {
+            const actions = document.createElement('div');
+            actions.className = 'sub-block-actions';
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'md-btn md-btn--danger-ghost btn-rm';
+            rmBtn.textContent = '×';
+            rmBtn.onclick = () => { queue.splice(idx, 1); commitQueue(); renderQueue(); };
+            actions.appendChild(rmBtn);
+            row.appendChild(actions);
+          }
+          listBox.appendChild(row);
+        });
+      };
+
+      renderQueue();
+      if (!locked) {
+        attachBlockDrag(
+          listBox,
+          '.sub-block',
+          '.drag-handle',
+          (from, to) => {
+            const [moved] = queue.splice(from, 1);
+            queue.splice(to, 0, moved);
+            commitQueue();
+            renderQueue();
+          },
+          (el, nextIdx) => {
+            const b = el.querySelector && el.querySelector('.dup-queue-index');
+            if (b) b.textContent = `${nextIdx + 1}.`;
+          },
+        );
+      }
+      editor.appendChild(listBox);
+
+      if (!locked) {
+        const addRow = document.createElement('div');
+        addRow.className = 'dup-queue-add-row';
+        const addSel = document.createElement('select');
+        normalizedOpts.forEach((entry) => {
+          const opt = document.createElement('option');
+          opt.value = JSON.stringify(entry.value);
+          opt.textContent = entry.label;
+          addSel.appendChild(opt);
+        });
+        if (normalizedOpts.length > 0) addSel.value = JSON.stringify(normalizedOpts[0].value);
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'md-btn md-btn--filled';
+        addBtn.textContent = '+ 添加目标';
+        addBtn.onclick = () => {
+          let chosen = normalizedOpts[0].value;
+          if (addSel.value !== '') {
+            try { chosen = JSON.parse(addSel.value); } catch (_) { chosen = addSel.value; }
+          }
+          queue.push(chosen);
+          commitQueue();
+          renderQueue();
+        };
+        addRow.appendChild(wrapWithMdSelect(addSel));
+        addRow.appendChild(addBtn);
+        editor.appendChild(addRow);
+      }
+
+      wrap.appendChild(editor);
+      return wrap;
+    }
+
     function renderTaskList() {
-      const container = $('taskList');
+      const box = $('taskList');
+      box.textContent = '';
+
+      const tasks = orderedTasks();
+      updateTabCounts();
+
+      if (!tasks.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '暂无可用任务';
+        box.appendChild(empty);
+        renderTaskConfigList();
+        return;
+      }
+
+      let enabledSeq = 0;
+      tasks.forEach((task) => {
+        const isEnabled = draftTasks.includes(task.id);
+        const hasCfg = getConfigFieldsForTask(task.id).length > 0;
+        const nestedFields = getNestedOrderFieldsForTask(task.id);
+        const hasNested = nestedFields.length > 0;
+        const isNestedOpen = Boolean(hasNested && expandedRoutineParents.has(task.id));
+
+        const block = document.createElement('div');
+        block.className = 'drag-block' + (isEnabled ? '' : ' is-muted is-nested-dim');
+        if (block.dataset) block.dataset.taskId = task.id;
+
+        const head = document.createElement('div');
+        head.className = 'drag-block-head';
+
+        const left = document.createElement('div');
+        left.className = 'block-left';
+        if (tasks.length > 1) {
+          const handle = document.createElement('span');
+          handle.className = 'drag-handle';
+          const grip = makeGripIcon();
+          if (grip) handle.appendChild(grip);
+          left.appendChild(handle);
+        }
+
+        const order = document.createElement('span');
+        order.className = 'block-order';
+        if (isEnabled) {
+          enabledSeq += 1;
+          order.textContent = String(enabledSeq).padStart(2, '0');
+        } else {
+          order.textContent = '—';
+          order.style.opacity = '0.45';
+        }
+        left.appendChild(order);
+
+        const title = document.createElement('div');
+        title.className = 'block-title';
+        title.textContent = task.name || task.id;
+        left.appendChild(title);
+
+        const right = document.createElement('div');
+        right.className = 'block-right';
+        if (hasNested) {
+          const chevBtn = document.createElement('button');
+          chevBtn.type = 'button';
+          chevBtn.className = 'nested-chevron-btn' + (isNestedOpen ? ' is-open' : '');
+          chevBtn.title = isNestedOpen ? '收起子项' : '展开子项';
+          const chev = makeChevronSvg('');
+          if (chev) chevBtn.appendChild(chev);
+          chevBtn.onclick = () => {
+            if (expandedRoutineParents.has(task.id)) expandedRoutineParents.delete(task.id);
+            else expandedRoutineParents.add(task.id);
+            renderTaskList();
+          };
+          right.appendChild(chevBtn);
+        }
+        if (hasCfg) {
+          const cfgDot = document.createElement('button');
+          cfgDot.type = 'button';
+          cfgDot.className = 'block-cfg-dot';
+          cfgDot.title = '配置参数';
+          const tune = makeTuneSvg();
+          if (tune) cfgDot.appendChild(tune);
+          cfgDot.onclick = () => jumpToTaskConfig(task.id);
+          right.appendChild(cfgDot);
+        }
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'md-switch md-switch--sm';
+        cb.checked = isEnabled;
+        cb.onchange = () => {
+          const enabledSet = new Set(draftTasks);
+          if (cb.checked) {
+            enabledSet.add(task.id);
+            if (hasNested) expandedRoutineParents.add(task.id);
+          } else {
+            enabledSet.delete(task.id);
+          }
+          draftTasks = displayTaskOrder.filter((tid) => enabledSet.has(tid));
+          setDirty(true);
+          renderTaskList();
+        };
+        right.appendChild(cb);
+
+        head.appendChild(left);
+        head.appendChild(right);
+        block.appendChild(head);
+
+        if (isNestedOpen) {
+          nestedFields.forEach((nf) => {
+            if (isRoutineField(task.id, nf)) block.appendChild(buildNestedRoutineStack(task.id, nf));
+            else if (isDupQueueField(nf)) block.appendChild(buildNestedDupQueueStack(task.id, nf));
+          });
+        }
+
+        box.appendChild(block);
+      });
+
+      renderTaskConfigList();
+    }
+
+    function renderTaskConfigList() {
+      const container = $('taskConfigList');
+      if (!container) return;
       container.textContent = '';
       renderedTaskCards = new Map();
       renderedTaskRows = new Map();
-      const tasks = orderedTasks();
-      if (!tasks.length) {
+
+      const cfgTasks = getConfigurableTasks();
+      if (!cfgTasks.length) {
         const empty = document.createElement('div');
-        empty.className = 'sub';
-        empty.textContent = '暂无可用任务项，请确认 CloudGameManager 中对应游戏已安装并点击「刷新任务列表」。';
+        empty.className = 'empty-state';
+        empty.textContent = '暂无可配置项';
         container.appendChild(empty);
         return;
       }
 
-      const cfgMap = (currentSchema && currentSchema.task_configs) || {};
-      tasks.forEach((task) => {
-        const isChecked = draftTasks.includes(task.id);
-        const orderIdx = draftTasks.indexOf(task.id);
-        const taskCfg = cfgMap[task.id];
-        const fields = (taskCfg && Array.isArray(taskCfg.fields)) ? taskCfg.fields : [];
+      cfgTasks.forEach((task) => {
+        const isEnabled = draftTasks.includes(task.id);
+        const fields = getConfigFieldsForTask(task.id);
+        const isOpen = expandedTasks.has(task.id);
 
-        const item = document.createElement('div');
-        item.className = 'task-item';
-        if (item.dataset) item.dataset.taskId = task.id;
-        renderedTaskCards.set(task.id, item);
+        const card = document.createElement('div');
+        card.className = 'cfg-card' + (isOpen ? ' is-open' : '');
+        if (card.dataset) card.dataset.taskId = task.id;
+        renderedTaskCards.set(task.id, card);
 
-        const head = document.createElement('div');
-        head.className = 'task-head';
-
-        const left = document.createElement('div');
-        left.className = 'task-left';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = isChecked;
-        cb.onchange = () => {
-          if (cb.checked) {
-            if (!draftTasks.includes(task.id)) draftTasks.push(task.id);
-          } else {
-            draftTasks = draftTasks.filter((t) => t !== task.id);
-          }
-          setDirty(true);
-          renderTaskList();
-        };
-        const titleBox = document.createElement('div');
-        const title = document.createElement('div');
-        title.className = 'task-title';
+        const head = document.createElement('button');
+        head.type = 'button';
+        head.className = 'cfg-card-head';
+        const left = document.createElement('span');
+        left.className = 'cfg-card-head-left';
+        const dot = document.createElement('span');
+        dot.className = 'cfg-state-dot' + (isEnabled ? '' : ' is-off');
+        const title = document.createElement('span');
+        title.className = 'cfg-card-title';
         title.textContent = task.name || task.id;
-        const sub = document.createElement('div');
-        sub.className = 'task-id';
-        sub.textContent = task.id + (task.description ? ` · ${task.description}` : '');
-        titleBox.appendChild(title);
-        titleBox.appendChild(sub);
-        left.appendChild(cb);
-        left.appendChild(titleBox);
-
-        const actions = document.createElement('div');
-        actions.className = 'task-actions';
-        if (isChecked && draftTasks.length > 1) {
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button'; upBtn.className = 'secondary'; upBtn.textContent = '↑';
-          upBtn.disabled = orderIdx <= 0;
-          upBtn.onclick = () => {
-            if (orderIdx > 0) {
-              [draftTasks[orderIdx - 1], draftTasks[orderIdx]] = [draftTasks[orderIdx], draftTasks[orderIdx - 1]];
-              setDirty(true);
-              renderTaskList();
-            }
-          };
-          const dnBtn = document.createElement('button');
-          dnBtn.type = 'button'; dnBtn.className = 'secondary'; dnBtn.textContent = '↓';
-          dnBtn.disabled = orderIdx >= draftTasks.length - 1;
-          dnBtn.onclick = () => {
-            if (orderIdx < draftTasks.length - 1) {
-              [draftTasks[orderIdx + 1], draftTasks[orderIdx]] = [draftTasks[orderIdx], draftTasks[orderIdx + 1]];
-              setDirty(true);
-              renderTaskList();
-            }
-          };
-          actions.appendChild(upBtn);
-          actions.appendChild(dnBtn);
-        }
-
-        if (fields.length > 0) {
-          const cfgBtn = document.createElement('button');
-          cfgBtn.type = 'button';
-          cfgBtn.className = 'secondary';
-          const isOpen = expandedTasks.has(task.id);
-          cfgBtn.textContent = isOpen ? '收起配置' : `配置项 (${fields.length})`;
-          cfgBtn.onclick = () => {
-            if (expandedTasks.has(task.id)) expandedTasks.delete(task.id);
-            else expandedTasks.add(task.id);
-            renderTaskList();
-          };
-          actions.appendChild(cfgBtn);
-        }
-
+        left.appendChild(dot);
+        left.appendChild(title);
         head.appendChild(left);
-        head.appendChild(actions);
-        item.appendChild(head);
+        const chev = makeChevronSvg('cfg-chevron');
+        if (chev) head.appendChild(chev);
+        head.onclick = () => {
+          if (expandedTasks.has(task.id)) expandedTasks.delete(task.id);
+          else expandedTasks.add(task.id);
+          renderTaskConfigList();
+        };
+        card.appendChild(head);
 
-        if (fields.length > 0 && expandedTasks.has(task.id)) {
+        if (isOpen) {
           const body = document.createElement('div');
-          body.className = 'task-body';
+          body.className = 'cfg-card-body';
           const visMap = computeFieldVisibility(task.id, fields);
           const rowMap = new Map();
           fields.forEach((f) => {
             const rowEl = renderFieldControl(task.id, f);
             if (rowEl.dataset) rowEl.dataset.fieldKey = f.key;
-            if (visMap.get(f.key) === false && rowEl.classList) {
-              rowEl.classList.add('hidden');
-            }
+            if (visMap.get(f.key) === false && rowEl.classList) rowEl.classList.add('hidden');
             rowMap.set(f.key, rowEl);
             body.appendChild(rowEl);
           });
           renderedTaskRows.set(task.id, rowMap);
-          const bodyActions = document.createElement('div');
-          bodyActions.className = 'task-body-actions';
-          const saveInlineBtn = document.createElement('button');
-          saveInlineBtn.type = 'button';
-          saveInlineBtn.className = 'btn-save-inline' + (isDirty ? ' is-dirty' : '');
-          saveInlineBtn.textContent = '💾 保存配置';
-          saveInlineBtn.onclick = saveCurrentConfig;
-          const resetTaskBtn = document.createElement('button');
-          resetTaskBtn.type = 'button';
-          resetTaskBtn.className = 'secondary';
-          resetTaskBtn.textContent = '恢复该任务默认项';
-          resetTaskBtn.onclick = async () => {
+
+          const foot = document.createElement('div');
+          foot.className = 'cfg-card-footer';
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'md-btn md-btn--ghost';
+          resetBtn.textContent = '恢复此项默认';
+          resetBtn.onclick = async () => {
             delete draftTaskConfigs[task.id];
             const r = await apiFetch('/account/reset', {
               method: 'POST',
@@ -1392,18 +3087,17 @@
               syncDraftFromAccount();
               renderExtraOptions();
               renderTaskList();
-              setBanner(r.data.message, 'ok', true);
+              setBanner(r.data.message || '已恢复默认', 'ok', true);
             } else {
               setBanner(r.data.message || '重置失败', 'err', true);
             }
           };
-          bodyActions.appendChild(saveInlineBtn);
-          bodyActions.appendChild(resetTaskBtn);
-          body.appendChild(bodyActions);
-          item.appendChild(body);
+          foot.appendChild(resetBtn);
+          body.appendChild(foot);
+          card.appendChild(body);
         }
 
-        container.appendChild(item);
+        container.appendChild(card);
       });
     }
 
@@ -1414,24 +3108,61 @@
       if (idx !== -1) g.accounts[idx] = accountObj;
     }
 
+    /* Wire up unified task list press-and-drag block sorting */
+    attachBlockDrag(
+      $('taskList'),
+      '.drag-block',
+      '.drag-handle',
+      (from, to) => {
+        const [moved] = displayTaskOrder.splice(from, 1);
+        displayTaskOrder.splice(to, 0, moved);
+        const enabledSet = new Set(draftTasks);
+        draftTasks = displayTaskOrder.filter((tid) => enabledSet.has(tid));
+        setDirty(true);
+        renderTaskList();
+      },
+      (el, nextIdx) => {
+        const b = el.querySelector && el.querySelector('.block-order');
+        if (b && b.textContent !== '—') {
+          const enabledSet = new Set(draftTasks);
+          let seq = 0;
+          for (let i = 0; i <= nextIdx; i++) {
+            const tid = displayTaskOrder[i];
+            if (tid && enabledSet.has(tid)) seq += 1;
+          }
+          b.textContent = String(Math.max(1, seq)).padStart(2, '0');
+        }
+      },
+    );
+
+    if ($('tabListBtn')) $('tabListBtn').onclick = () => switchTab('list');
+    if ($('tabConfigBtn')) $('tabConfigBtn').onclick = () => switchTab('config');
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => updateTabIndicator(true));
+    }
+
     $('gameSelect').onchange = async () => {
       const nextGame = $('gameSelect').value;
       if (isDirty && nextGame !== currentGameId) {
-        if (!confirm('当前游戏有未保存的修改，切换游戏将放弃这些修改，是否继续？')) {
+        if (!confirm('放弃未保存的修改？')) {
           $('gameSelect').value = currentGameId;
+          if (typeof $('gameSelect')._syncMdSelect === 'function') $('gameSelect')._syncMdSelect();
           return;
         }
       }
       currentGameId = nextGame;
       expandedTasks.clear();
+      expandedRoutineParents.clear();
+      routineExpandInitialized = false;
       await onGameChanged(false);
     };
 
     $('accountSelect').onchange = () => {
       const nextAcc = $('accountSelect').value;
       if (isDirty && nextAcc !== currentAccountTag) {
-        if (!confirm('当前账号有未保存的修改，切换账号将放弃这些修改，是否继续？')) {
+        if (!confirm('放弃未保存的修改？')) {
           $('accountSelect').value = currentAccountTag;
+          if (typeof $('accountSelect')._syncMdSelect === 'function') $('accountSelect')._syncMdSelect();
           return;
         }
       }
@@ -1467,35 +3198,20 @@
 
     async function saveCurrentConfig() {
       if (isSaving) return;
-      if (document.activeElement && typeof document.activeElement.blur === 'function') {
-        document.activeElement.blur();
-      }
-      if (invalidJsonFields.size > 0) {
-        setBanner('存在格式无效的 JSON 配置项（红框标记），请修正后再保存。', 'err', true);
-        return;
-      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      if (invalidJsonFields.size > 0) { setBanner('JSON 格式有误', 'err', true); return; }
       if (!draftTasks.length && !draftExtra.workflow_name && !draftExtra.plan_id) {
-        setBanner('请至少勾选一个每日任务（或选择一个工作流/计划）', 'warn', true);
+        setBanner('请至少启用一个任务', 'warn', true);
         return;
       }
       if (isOkntePilgrimageEnabledWithEmptyTargets()) {
-        expandedTasks.add('AnomalyPilgrimage');
-        renderTaskList();
-        const targetCard = renderedTaskCards.get('AnomalyPilgrimage');
-        if (targetCard && typeof targetCard.scrollIntoView === 'function') {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        setBanner('已启用「异象巡礼」但尚未添加任何目标！请展开下方「异象巡礼 → 目标」点击「+ 添加目标」后再保存。', 'warn', true);
+        jumpToTaskConfig('AnomalyPilgrimage');
+        setBanner('已启用「异象巡礼」，请先添加目标', 'warn', true);
         return;
       }
       isSaving = true;
       $('saveBtn').disabled = true;
-      $('saveBtn').textContent = '保存中...';
-      if ($('saveBtnTop')) {
-        $('saveBtnTop').disabled = true;
-        $('saveBtnTop').textContent = '保存中...';
-      }
-      setBanner('正在保存个人每日任务配置...');
+      $('saveBtn').textContent = '保存中';
       const { status, data } = await apiFetch('/account', {
         method: 'PUT',
         body: JSON.stringify({
@@ -1508,25 +3224,20 @@
       });
       isSaving = false;
       $('saveBtn').disabled = false;
-      $('saveBtn').textContent = '💾 保存个人配置';
-      if ($('saveBtnTop')) {
-        $('saveBtnTop').disabled = false;
-        $('saveBtnTop').textContent = '💾 保存配置';
-      }
+      $('saveBtn').textContent = '保存';
       if (status === 200 && data.ok) {
         updateAccountInState(data.account);
         setDirty(false);
-        setBanner(data.message || '配置已保存！', 'ok', true);
+        setBanner(data.message || '已保存', 'ok', true);
       } else {
         setBanner(data.message || '保存失败', 'err', true);
       }
     }
 
     $('saveBtn').onclick = saveCurrentConfig;
-    if ($('saveBtnTop')) $('saveBtnTop').onclick = saveCurrentConfig;
 
     $('resetAllBtn').onclick = async () => {
-      if (!confirm('确认将当前账号的任务列表与详细参数全部恢复为默认吗？')) return;
+      if (!confirm('恢复当前账号默认配置？')) return;
       const { status, data } = await apiFetch('/account/reset', {
         method: 'POST',
         body: JSON.stringify({ game_id: currentGameId, account_tag: currentAccountTag }),
@@ -1538,32 +3249,27 @@
         renderTaskList();
         setBanner(data.message || '已恢复默认', 'ok', true);
       } else {
-        setBanner(data.message || '恢复默认失败', 'err', true);
+        setBanner(data.message || '恢复失败', 'err', true);
       }
     };
 
     function showPinGate(pinIsSet) {
       $('pinGateCard').classList.remove('hidden');
       if (pinIsSet) {
-        $('pinGateTitle').textContent = '🔑 请输入 4 位数字安全密码';
-        $('pinGateDesc').textContent = '请输入你之前设置的 4 位纯数字密码以解锁并锁定当前浏览器会话：';
-        $('pinVerifyBtn').textContent = '验证密码';
-        setBanner('请输入 4 位数字安全密码解锁个人配置。', 'warn');
+        $('pinGateTitle').textContent = '安全密码';
+        $('pinGateDesc').textContent = '输入 4 位数字密码';
+        $('pinVerifyBtn').textContent = '进入';
       } else {
-        $('pinGateTitle').textContent = '🔑 首次使用 · 设置 4 位数字安全密码';
-        $('pinGateDesc').textContent = '首次打开链接请设置一个 4 位纯数字密码（后续登录与个人任务配置共用此密码）：';
-        $('pinVerifyBtn').textContent = '设置密码并进入';
-        setBanner('首次使用请先设置 4 位数字安全密码。', 'warn');
+        $('pinGateTitle').textContent = '设置密码';
+        $('pinGateDesc').textContent = '首次使用请设置 4 位数字密码';
+        $('pinVerifyBtn').textContent = '确定';
       }
       $('pinInput').focus();
     }
 
     async function submitPin() {
       const pin = $('pinInput').value.trim();
-      if (!/^\d{4}$/.test(pin)) {
-        setBanner('请输入 4 位纯数字密码（例如 1234）', 'warn', true);
-        return;
-      }
+      if (!/^\d{4}$/.test(pin)) { setBanner('请输入 4 位数字', 'warn', true); return; }
       $('pinVerifyBtn').disabled = true;
       const { status, data } = await apiFetch('/verify-pin', {
         method: 'POST',
@@ -1572,23 +3278,23 @@
       $('pinVerifyBtn').disabled = false;
       if (status === 200 && data.ok) {
         $('pinGateCard').classList.add('hidden');
-        setBanner(data.message || '密码校验通过，正在加载配置...', 'ok', true);
+        setBanner('', 'quiet');
         await loadState();
       } else {
-        setBanner(data.message || '密码校验失败', 'err', true);
+        setBanner(data.message || '密码错误', 'err', true);
       }
     }
 
     $('pinVerifyBtn').onclick = submitPin;
-    $('pinInput').addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter') submitPin();
-    });
+    $('pinInput').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') submitPin(); });
 
+    enhanceStaticSelect('gameSelect');
+    enhanceStaticSelect('accountSelect');
+    initThemeToggle();
     setInterval(updateCountdown, 1000);
     updateCountdown();
     if (BOOT.claim_conflict) {
       $('claimConflictCard').classList.remove('hidden');
-      setBanner('链接已被其他浏览器会话锁定。', 'err');
     } else if (!BOOT.pin_verified) {
       showPinGate(Boolean(BOOT.pin_is_set));
     } else {
